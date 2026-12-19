@@ -27,5 +27,20 @@ Each run first calibrates from cold (15 s still, then 1 cycle/s of flow), and pr
 complete. `results/` holds the output for the `single-sensor` branch at df25ddd; rerunning that version reproduces it
 byte for byte.
 
+## Two sensors
+
+`run2.sh` does the same for the dual-sensor version: `sim2.cpp` runs the real `sensor_update`, `sensor_fault` and flow
+(`sensor_flow`) lambdas, with two magnetometers at different positions and orientations watching one magnet, each with
+its own offset, clock and poll timing.
+
+    ./run2.sh /path/to/espleak.yaml /tmp/out2
+    python3 summ2.py /tmp/out2
+
+It runs the healthy suite (as above, plus an hour of slow leak) and then injects faults on sensor A and on sensor B
+after calibration, with 300 s of flow at 2 cycles/s: `stuck` (frozen readings), `noise10` (10x noise), `collapse`
+(amplitude drops to 10%, as if the sensor slipped away), `dead` (no samples), `drop` (20% of polls missed) and `weak`
+(15% amplitude from the start). Single runs: `./sim2 <test> <seed> <orientation> [fault] [0|1]`, with `V=1` for
+warnings. `results/dual-sensor/` holds the output for the dual-sensor version.
+
 The model is idealised: no iron distortion, rotor wobble or true multipole geometry, no I2C faults, and the noise and
 amplitude figures are assumptions rather than measurements of a real meter.
