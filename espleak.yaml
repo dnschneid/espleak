@@ -14,10 +14,8 @@
 
 substitutions:
   # Critical configuration
-  i2c_a_scl: GPIO16  # sensor A I2C clock
-  i2c_a_sda: GPIO13  # sensor A I2C data
-  i2c_b_scl: GPIO14  # sensor B I2C clock
-  i2c_b_sda: GPIO15  # sensor B I2C data
+  i2c_scl:   GPIO16  # sensor I2C clock
+  i2c_sda:   GPIO13  # sensor I2C data
   leak_out:  GPIO5   # leak detected output, active-low output
   qmc_off:   GPIO4   # sensor power-down signal, active-high output
   led:       GPIO2   # status LED, active-high output
@@ -25,7 +23,7 @@ substitutions:
   volume_per_quarter_rotation: '0.25/198.334'  # From https://www.instrumart.com/assets/badger-er10_manual.pdf
   sensor_update_interval_ms: '5'  # 5 (200Hz), unless I2C can't keep up. Increasing reduces maximum flow rate
   i2c_bus_frequency: '150khz'  # Recommended at least 100khz to maintain 200Hz sampling consistently
-  reverse_flow: 'false'  # Flip this if your sensor order results in negative flow in normal conditions
+  reverse_flow: 'false'  # Flip this if normal flow reads negative
   flow_interval_s: '1'  # Increasing this allows for reporting tinier flows, but averages out short spikes
 
   # Cosmetic configuration
@@ -77,7 +75,7 @@ substitutions:
   flowmon_gap_s: '60'  # zero-threshold monitors bridge gaps without flow up to this long, so that slow leaks that
                        # don't move the meter every ${flow_interval_s}s are still detected
 
-  # burstmon: performs pipe burst detection by monitoring sensors for abnormal behavior
+  # burstmon: performs pipe burst detection by monitoring the sensor for abnormal behavior
   # Burst pipes pose an issue for detection, as the flow rates quickly get unreasonably large for our sample rates
   # Once the flow gets large enough, aliasing occurs and it may look like a smaller (or negative!) flow rate.
   # To defend against this, imagine that the steady-state of a burst pipe can alias and look like any flow,
@@ -88,14 +86,14 @@ substitutions:
   # Fortunately, pipe burst events do not instantly reach steady-state, so burstmon monitors for abnormal sensor
   # behavior that would indicate a very high flow rate.  Burstmon reacts on the timeframe of the sampling rate, rather
   # than the flow interval, so it can catch these sudden transients well before the burst hits steady-state.
-  # As a side note: if the sensors are noisy and hysteresis gets too large, some exceptional flows hovering around a
-  # multiple of flow_max will be hard to detect.  The dead zone can be calculated by 2*hysteresis/(max-min), so
+  # As a side note: if the sensor is noisy and hysteresis gets too large, some exceptional flows hovering around a
+  # multiple of flow_max will be hard to detect.  The dead zone can be calculated by hysteresis/amplitude, so
   # approximately a tenth of flows that themselves are at some multiple of flow_max -- very small odds.
   # burstmon is only activated when the sample rate is above sample_rate_safety_factor of the target sample rate.
-  burstmon_any_thresh: '3'  # maximum allowed sensor inversions in a row (0 disables)
+  burstmon_any_thresh: '3'  # maximum allowed channel inversions in a row (0 disables)
                             # setting to 1 may also trigger at flows beyond flow_max/4
                             # setting at or beyond 2*burstmon_same_thresh effectively disables it
-  burstmon_same_thresh: '2' # maximum allowed same-sensor inversions in a row (0 disables)
+  burstmon_same_thresh: '2' # maximum allowed same-channel inversions in a row (0 disables)
                             # setting to 1 may also trigger at flows beyond flow_max/2
 
 
@@ -103,14 +101,14 @@ substitutions:
 esphome:
   min_version: "2026.5.0"
   on_boot:
-    # Before the I2C buses are set up (priority 1000), power-cycle the sensors. The bus is held low while the sensors
-    # are off so that they can't be back-powered through the pull-ups.
+    # Before the I2C bus is set up (priority 1000), power-cycle the sensor. The bus is held low while the sensor is
+    # off so that it can't be back-powered through the pull-ups.
     - priority: 1001
       then:
         - lambda: |-
-            const char *pins[] = {"${qmc_off}", "${i2c_a_scl}", "${i2c_a_sda}", "${i2c_b_scl}", "${i2c_b_sda}"};
-            gpio_num_t num[5];
-            for (int i = 0; i < 5; i++) {
+            const char *pins[] = {"${qmc_off}", "${i2c_scl}", "${i2c_sda}"};
+            gpio_num_t num[3];
+            for (int i = 0; i < 3; i++) {
               num[i] = (gpio_num_t) atoi(pins[i] + strcspn(pins[i], "0123456789"));
               gpio_reset_pin(num[i]);
               gpio_set_direction(num[i], GPIO_MODE_OUTPUT);
@@ -118,7 +116,7 @@ esphome:
             }
             delay(25);
             gpio_set_level(num[0], 0);
-            for (int i = 1; i < 5; i++) {
+            for (int i = 1; i < 3; i++) {
               gpio_set_direction(num[i], GPIO_MODE_INPUT);
             }
     - then:
@@ -137,9 +135,9 @@ globals:
     restore_value: no
     initial_value: '0'
   - id: samples
-    type: int[2]
+    type: int
     restore_value: no
-    initial_value: '{0,0}'
+    initial_value: '0'
   - id: quarter_rotations_total
     type: long
     restore_value: yes
@@ -148,10 +146,10 @@ globals:
     type: long
     restore_value: no
     initial_value: '0'
-  - id: qcal
-    type: float[5]
+  - id: qcal  # center[3], I axis[3], Q axis[3], hysteresis (zero while calibrating, negative to restart calibration)
+    type: float[10]
     restore_value: yes
-    initial_value: '{0,0,0,0,0}'
+    initial_value: '{0,0,0,0,0,0,0,0,0,0}'
   - id: led_level
     type: float
     restore_value: no
@@ -296,9 +294,7 @@ button:
     on_press:
       then:
         - lambda: |-
-            for (int i = 0; i < sizeof(id(qcal))/sizeof(id(qcal)[0]); i++) {
-              id(qcal)[i] = 0;
-            }
+            id(qcal)[9] = -1;
             id(sensor_failure).publish_state(false);
   - platform: template
     name: Restart sensors
@@ -307,59 +303,46 @@ button:
     disabled_by_default: true
     on_press:
       then:
-        # Reinitialize the sensors. If that doesn't work, the flow monitor eventually reboots to power-cycle them.
+        # Reinitialize the sensor. If that doesn't work, the flow monitor eventually reboots to power-cycle it.
         - lambda: |-
-            for (auto qmc : {id(qmc_a), id(qmc_b)}) {
-              if (qmc->is_failed()) {
-                qmc->reset_to_construction_state();
-                qmc->call();
-              } else {
-                qmc->call_setup();
-              }
+            if (id(qmc).is_failed()) {
+              id(qmc).reset_to_construction_state();
+              id(qmc).call();
+            } else {
+              id(qmc).call_setup();
             }
 
 i2c:
-  - id: i2c_a
-    scl: ${i2c_a_scl}
-    sda: ${i2c_a_sda}
-    frequency: ${i2c_bus_frequency}
-    scan: False
-
-  - id: i2c_b
-    scl: ${i2c_b_scl}
-    sda: ${i2c_b_sda}
-    frequency: ${i2c_bus_frequency}
-    scan: False
+  scl: ${i2c_scl}
+  sda: ${i2c_sda}
+  frequency: ${i2c_bus_frequency}
+  scan: False
 
 sensor:
+  # X, Y and Z are published in that order, so Z triggers processing of the whole sample
   - platform: qmc5883l
-    id: qmc_a
-    i2c_id: i2c_a
+    id: qmc
     address: 0x0D
     update_interval: ${sensor_update_interval_ms}ms
     oversampling: 64x
-    field_strength_z:
-      id: z_a
+    field_strength_x:
+      id: mag_x
       entity_category: diagnostic
-      on_raw_value:
-        then:
-          - lambda: id(sensor_update).execute(0, x);
       filters:
         - delta: 5
         - throttle: 500ms
-
-  - platform: qmc5883l
-    id: qmc_b
-    i2c_id: i2c_b
-    address: 0x0D
-    update_interval: ${sensor_update_interval_ms}ms
-    oversampling: 64x
+    field_strength_y:
+      id: mag_y
+      entity_category: diagnostic
+      filters:
+        - delta: 5
+        - throttle: 500ms
     field_strength_z:
-      id: z_b
+      id: mag_z
       entity_category: diagnostic
       on_raw_value:
         then:
-          - lambda: id(sensor_update).execute(1, x);
+          - lambda: id(sensor_update).execute(id(mag_x).get_raw_state(), id(mag_y).get_raw_state(), x);
       filters:
         - delta: 5
         - throttle: 500ms
@@ -430,9 +413,8 @@ sensor:
       float flow = (id(quarter_rotations_flow) + id(simulate_flow).state) * ${flow_epsilon};
       id(quarter_rotations_flow) = 0;
       // Update sample rate
-      float rate = min(id(samples)[0], id(samples)[1]) / (${flow_interval_s});
-      id(samples)[0] = 0;
-      id(samples)[1] = 0;
+      float rate = id(samples) / (${flow_interval_s});
+      id(samples) = 0;
       if (reset_state == 0) {
         // Reset flowmon
         for (int i = 0; i < count; i++) {
@@ -445,14 +427,14 @@ sensor:
       } else if (rate || reset_state > 5) {
         reset_state = 1;
       } else if (!rate && reset_state++ == 1) {
-        // Restart the sensors if sample rate is zero
+        // Restart the sensor if sample rate is zero
         id(errors) += 1;
         id(qmc_restart).press();
       }
       if (rate) {
         dead_s = 0;
       } else if ((dead_s += ${flow_interval_s}) >= 30) {
-        // Sensors are not recovering: flag it, and power-cycle them via a reboot (at most every 10 minutes)
+        // Sensor is not recovering: flag it, and power-cycle it via a reboot (at most every 10 minutes)
         id(sensor_failure).publish_state(true);
         if (millis() > 600000) {
           ESP_LOGW("sensors", "no samples for %gs; rebooting", dead_s);
@@ -515,13 +497,13 @@ sensor:
         }
         ESP_LOGD("flowmon", "%g: %s", flow, logstate.c_str());
 
-        // Monitor for detached sensors
+        // Monitor for a detached sensor
         if (flow) {
           zero_flow_run = 0;
         } else if (zero_flow_run++ > 86400/(${flow_interval_s})) {
           zero_flow_run = 0;
           id(sensor_failure).publish_state(true);
-          ESP_LOGW("sensors", "no flow for 24 hours; did the sensors fall off?");
+          ESP_LOGW("sensors", "no flow for 24 hours; did the sensor fall off?");
         }
 
         // Warning auto-clear
@@ -547,96 +529,179 @@ sensor:
 script:
   - id: sensor_update
     parameters:
-      sensor: int
-      value: float
+      x: float
+      y: float
+      z: float
     then:
       - lambda: |-
-          // based on https://cdn.sparkfun.com/datasheets/Robotics/How%20to%20use%20a%20quadrature%20encoder.pdf
-          static const int qdec[16] = {0,-1,1,2,1,0,2,-1,-1,2,0,1,2,1,-1,0};
-          static int q[2] = {0,0};
+          // The rotating magnet sweeps the field around an ellipse. Its projections onto the two axes of the ellipse
+          // (I and Q) are 90 degrees out of phase, and are quadrature decoded
+          static bool q[2] = {0,0};
           static int run[3] = {0,0,0};
-          static int hyst_sampling = 0;
-          static int calib_rots = 0;
-          static int last_sample[2] = {0, 0};
+          static float ext[4] = {0,0,0,0};
+          static int last_sample = 0;
           static const float sample_rate_thresh = 1000/(${sensor_update_interval_ms})*${sample_rate_safety_factor};
-          float& smin = id(qcal)[2*sensor];
-          float& smax = id(qcal)[2*sensor+1];
-          float& hysteresis = id(qcal)[4];
-          id(samples)[sensor] += 1;
-          if (!smin && !smax) {
-            smin = smax = value;
-            hyst_sampling = 2000;
-            calib_rots = 1000;
-          } else if (calib_rots) {
-            smin = min(smin, value);
-            smax = max(smax, value);
-          }
-          if (hyst_sampling) {
-            hyst_sampling--;
-            if (smax - smin > hysteresis) {
-              hysteresis = smax - smin;
+          static int hyst_sampling = 0;
+          static int cal_points = -1;
+          static float hyst, lo[3], hi[3], last[3], sum[3], sum2[3][3];
+          const float s[3] = {x, y, z};
+          float *c = &id(qcal)[0], *u = &id(qcal)[3], *v = &id(qcal)[6];
+          float& hysteresis = id(qcal)[9];
+          id(samples) += 1;
+
+          if (hysteresis <= 0) {
+            // Calibration, step 1: with no water flowing, set the hysteresis from the sensor noise
+            if (cal_points < 0 || hysteresis < 0) {
+              for (int i = 0; i < 3; i++) {
+                lo[i] = hi[i] = last[i] = s[i];
+                sum[i] = sum2[i][0] = sum2[i][1] = sum2[i][2] = 0;
+              }
+              hyst = 0.01;  // about one LSB
+              hysteresis = 0;
               hyst_sampling = 2000;
-              if (hysteresis > 20) {
-                hysteresis = 20;
+              cal_points = 0;
+            }
+            if (hyst_sampling) {
+              hyst_sampling--;
+              for (int i = 0; i < 3; i++) {
+                lo[i] = min(lo[i], s[i]);
+                hi[i] = max(hi[i], s[i]);
+                if (hi[i] - lo[i] > hyst) {
+                  hyst = hi[i] - lo[i];
+                  hyst_sampling = 2000;
+                }
+              }
+              if (hyst > 20) {
+                hyst = 20;
                 hyst_sampling = 0;
                 id(sensor_failure).publish_state(true);
-                ESP_LOGW("sensors", "hysteresis overly high (>%g); is water flowing?", hysteresis);
+                ESP_LOGW("sensors", "hysteresis overly high (>%g); is water flowing?", hyst);
+              } else if (!hyst_sampling) {
+                ESP_LOGD("sensors", "hysteresis set to %g", hyst);
               }
-            } else if (!hyst_sampling) {
-              ESP_LOGD("sensors", "hysteresis set to %g", hysteresis);
+              return;
             }
-            return;
-          } else if (smax - smin < 2*hysteresis) {
-            return;
-          }
-          int tare = (smin + smax) / 2;
-          int mod = 0;
-          if (value > tare+hysteresis && !q[sensor]) {
-            q[sensor] = 1;
-            mod = qdec[q[1-sensor] * (5 << 1-sensor) + (1 << sensor)];
-          } else if (value < tare-hysteresis && q[sensor]) {
-            q[sensor] = 0;
-            mod = qdec[q[1-sensor] * (5 << 1-sensor) + (4 << sensor)];
-          }
-          if (mod == 2) {
-            id(errors) += 1;
-          } else if (mod) {
-            if (calib_rots) {
-              calib_rots--;
-              if (!calib_rots) {
-                ESP_LOGD("sensors", "min/max detected as %g/%g, %g/%g",
-                         id(qcal)[0], id(qcal)[1], id(qcal)[2], id(qcal)[3]);
+            // Step 2: whenever water flows, sample points spaced evenly along the ellipse
+            float d2 = 0;
+            for (int i = 0; i < 3; i++) {
+              d2 += (s[i] - last[i]) * (s[i] - last[i]);
+            }
+            if (d2 < 4*hyst*hyst) {
+              return;
+            }
+            for (int i = 0; i < 3; i++) {
+              last[i] = s[i];
+              sum[i] += s[i];
+              for (int j = 0; j < 3; j++) {
+                sum2[i][j] += s[i] * s[j];
               }
             }
-            if (${reverse_flow}) {
-              mod = -mod;
+            if (++cal_points < 1000) {
+              return;
             }
-            id(quarter_rotations_total) += mod;
-            id(quarter_rotations_flow) += mod;
+            // Step 3: the center is the mean, and the ellipse axes are the top two eigenvectors of the covariance
+            float cov[3][3], eig[2];
+            for (int i = 0; i < 3; i++) {
+              c[i] = sum[i] / cal_points;
+              for (int j = 0; j < 3; j++) {
+                cov[i][j] = sum2[i][j] / cal_points - c[i] * sum[j] / cal_points;
+              }
+            }
+            for (int a = 0; a < 2; a++) {
+              // power iteration, starting from the column with the most variance
+              float *e = a ? v : u;
+              int k = cov[0][0] > cov[1][1] ? (cov[0][0] > cov[2][2] ? 0 : 2) : (cov[1][1] > cov[2][2] ? 1 : 2);
+              for (int i = 0; i < 3; i++) {
+                e[i] = cov[i][k];
+              }
+              for (int n = 0; n < 100; n++) {
+                float t[3];
+                eig[a] = 0;
+                for (int i = 0; i < 3; i++) {
+                  t[i] = cov[i][0]*e[0] + cov[i][1]*e[1] + cov[i][2]*e[2];
+                  eig[a] += t[i] * t[i];
+                }
+                eig[a] = sqrt(eig[a]);
+                for (int i = 0; i < 3; i++) {
+                  e[i] = t[i] / eig[a];
+                }
+              }
+              // deflate, so the next pass finds the second eigenvector
+              for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                  cov[i][j] -= eig[a] * e[i] * e[j];
+                }
+              }
+            }
+            // The rotation direction depends on the sign of the ellipse's normal (u x v). Fix it to point toward
+            // positive x+y+z so that reverse_flow stays valid across recalibrations.
+            if (u[1]*v[2] - u[2]*v[1] + u[2]*v[0] - u[0]*v[2] + u[0]*v[1] - u[1]*v[0] < 0) {
+              for (int i = 0; i < 3; i++) {
+                v[i] = -v[i];
+              }
+            }
+            cal_points = -1;
+            // A sinusoid with amplitude A has variance A^2/2. Both axes must reliably swing past the hysteresis, despite
+            // the noise (the hysteresis is the noise's peak-to-peak)
+            if (!(sqrt(2*eig[1]) >= 1.5*hyst)) {
+              id(sensor_failure).publish_state(true);
+              ESP_LOGW("sensors", "signal too weak (%g, %g vs %g); move the sensor?", sqrt(2*eig[0]), sqrt(2*eig[1]), hyst);
+              return;
+            }
+            hysteresis = hyst;
+            id(sensor_failure).publish_state(false);
+            ESP_LOGD("sensors", "center %g,%g,%g; amplitudes %g, %g", c[0], c[1], c[2], sqrt(2*eig[0]), sqrt(2*eig[1]));
+            return;
           }
-          // burstmon
-          bool armed = id(disarm_s) <= 0;
+
+          float iq[2] = {0, 0};
+          for (int i = 0; i < 3; i++) {
+            iq[0] += (s[i] - c[i]) * u[i];
+            iq[1] += (s[i] - c[i]) * v[i];
+          }
+          // Track slow drift: once per magnetic cycle, nudge the center toward the middle of the cycle's extremes
+          bool cycle = iq[0] > hysteresis && !q[0];
+          if (cycle && ext[0] < -hysteresis && ext[1] > hysteresis && ext[2] < -hysteresis && ext[3] > hysteresis) {
+            for (int i = 0; i < 3; i++) {
+              c[i] += ((ext[0] + ext[1]) * u[i] + (ext[2] + ext[3]) * v[i]) / 32;
+            }
+          }
+          for (int i = 0; i < 2; i++) {
+            ext[2*i] = cycle ? iq[i] : min(ext[2*i], iq[i]);
+            ext[2*i+1] = cycle ? iq[i] : max(ext[2*i+1], iq[i]);
+          }
+
+          // burstmon watches for inversions on consecutive samples, while sampling at full rate
           int sample_time = millis();
-          if (mod && sample_time - last_sample[sensor] < 2*${sensor_update_interval_ms}
-                  && id(sensor_sample_rate).state > sample_rate_thresh
-                  && armed) {
-            run[sensor]++;
-            run[2]++;
-            bool any_burst = ${burstmon_any_thresh} && run[2] > ${burstmon_any_thresh};
-            bool same_burst = ${burstmon_same_thresh} && run[sensor] > ${burstmon_same_thresh};
-            if (any_burst || same_burst) {
-              id(leak_warning).publish_state(true);
-              id(leak_detected).publish_state(true);
-              if (any_burst && same_burst) {
-                id(leak_trigger).publish_state("burstmon: same + any");
-              } else if (any_burst) {
-                id(leak_trigger).publish_state("burstmon: any");
-              } else {
-                id(leak_trigger).publish_state("burstmon: same");
-              }
+          bool watch = sample_time - last_sample < 2*${sensor_update_interval_ms}
+                       && id(sensor_sample_rate).state > sample_rate_thresh && id(disarm_s) <= 0;
+          last_sample = sample_time;
+          for (int ch = 0; ch < 2; ch++) {
+            bool inverted = q[ch] ? iq[ch] < -hysteresis : iq[ch] > hysteresis;
+            if (inverted) {
+              q[ch] = !q[ch];
+              // Gray code: the direction of the step follows from the new state and which channel changed
+              int mod = q[0] ^ q[1] ^ ch ^ ${reverse_flow} ? -1 : 1;
+              id(quarter_rotations_total) += mod;
+              id(quarter_rotations_flow) += mod;
             }
-          } else {
-            run[sensor] = 0;
-            run[2] = 0;
+            if (inverted && watch) {
+              run[ch]++;
+              run[2]++;
+              bool any_burst = ${burstmon_any_thresh} && run[2] > ${burstmon_any_thresh};
+              bool same_burst = ${burstmon_same_thresh} && run[ch] > ${burstmon_same_thresh};
+              if (any_burst || same_burst) {
+                id(leak_warning).publish_state(true);
+                id(leak_detected).publish_state(true);
+                if (any_burst && same_burst) {
+                  id(leak_trigger).publish_state("burstmon: same + any");
+                } else if (any_burst) {
+                  id(leak_trigger).publish_state("burstmon: any");
+                } else {
+                  id(leak_trigger).publish_state("burstmon: same");
+                }
+              }
+            } else {
+              run[ch] = run[2] = 0;
+            }
           }
-          last_sample[sensor] = sample_time;

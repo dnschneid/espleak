@@ -5,20 +5,20 @@ Whole-home leak detection and mitigation with ESPHome and magnetometers!
 Inspired by https://github.com/tronikos/esphome-magnetometer-water-gas-meter/
 
 Features:
- * Uses two QMC5883L sensors attached to your water meter to precisely monitor and report flow
+ * Uses a QMC5883L sensor attached to your water meter to precisely monitor and report flow
  * Configurable to detect multiple thresholds of abnormal flow
  * Configurable to react to abnormal sensor behavior indicative of severely abnormal flow
  * Automatically signals an external valve to shut off water
  * Protection functionality operates entirely standalone
- * Automatic calibration of sensors
+ * Automatic calibration of the sensor
  * Sensor resiliency features for reliable long-term operation
 
 
 ## How do I use this?
 
-See the [example](example) directory for inspiration on installation. Note that for performance, espleak *only* uses the
-Z axis of the magnetometers.  That means it's critical to have the QMC5883L installed flat against the meter (which is
-the easiest way to install it anyway).
+See the [example](example) directory for inspiration on installation. espleak uses all three axes of the magnetometer,
+so the QMC5883L can be mounted in any orientation, as long as it's close enough to the meter's magnet to see a strong
+signal.
 
 Once configured, the ESP32 operates autonomously. The on-board LED glows brighter for higher flows. If abnormal flow is
 detected, the LED will blink and the GPIO output will signal to a connected water controller (or valve actuator) to shut
@@ -35,7 +35,7 @@ Several functional entities are exposed via the API:
 In addition, there are several diagnostic entities:
  * The monitor that triggered the leak mitigation (e.g., which threshold was exceeded)
  * A running count of sensor errors detected and mitigated
- * The current sample rate of the sensors
+ * The current sample rate of the sensor
  * A status indicator for sensor failure, which may require recalibration or physical attention to resolve
  * A button to trigger recalibration
 
@@ -47,23 +47,26 @@ There are some useful services too:
 
 Finally, there are a few hidden entities that can be enabled as needed:
  * The on-board button status
- * A button to reinitialize the sensors (normally this is done automatically upon sensor error)
+ * A button to reinitialize the sensor (normally this is done automatically upon sensor error)
  * A number input to simulate additional flow, for testing thresholds
 
 espleak will self-calibrate when first installed, and whenever the recalibrate button is pressed. Ensure no water is
-flowing when calibration is triggered. After 30 seconds you can run a small stream of water on a sink or flush a toilet
-to complete calibration (or don't; calibration will advance whenever water next flows).
+flowing when calibration is triggered. After a minute you can run a small stream of water on a sink or flush a toilet
+to complete calibration (or don't; calibration will advance whenever water next flows). Flow isn't counted until
+calibration completes. If it doesn't complete, or the sensor failure indicator is set, the signal is probably too weak;
+move the sensor closer to the magnet and recalibrate.
 
 
 ## How does it work?
 
-The two sensors are installed at a 90-degree offset. Together they form a quadrature encoder for the spinning magnet
-connected to the water sensor's nutator.  This nutator spins rapidly, signalling a tiny fraction of a gallon each time
-it spins.
+The sensor watches the spinning magnet connected to the water meter's nutator. This nutator spins rapidly, signalling a
+tiny fraction of a gallon each time it spins. As the magnet spins, the field it produces at the sensor sweeps around an
+ellipse.
 
-The ESP32 polls these sensors as quickly as possible. At calibration time, the detected sensor noise levels are used to
-set the hysteresis level, and the accumulated min/max data from the sensors sets the threshold for positive and negative
-state. The states of the two sensors are then quadrature decoded to detect forward and backwards spinning of the magnet.
+The ESP32 polls the sensor as quickly as possible. At calibration time, the detected sensor noise levels are used to set
+the hysteresis level, and samples spread around the ellipse are used to find its center and its two axes. Projected
+onto those axes, the field forms two signals 90 degrees apart, which are quadrature decoded to detect forward and
+backwards spinning of the magnet. The center is tracked as it slowly drifts.
 The spins are counted over time to interpret the flow rate. This, along with the accumulated rotations, are exposed via
 API as metrics.
 
@@ -72,14 +75,14 @@ and once the allowed excursion time has elapsed, the ESP32 will assert a GPIO th
 (probably a valve actuator) to shut water off. The event is logged to the API and must be cleared either via a physical
 button or via the API before the water controller is allowed to re-enable water.
 
-In addition, if flow rate is so high that the rotations exceed the sample rate of the sensors, heuristics detect the
+In addition, if flow rate is so high that the rotations exceed the sample rate of the sensor, heuristics detect the
 abnormal sensor data and will trigger the same mitigation mechanism.
 
 See the yaml comments for more details on configuring the monitors.
 
-To help with resiliency, the ESP32 reinitializes the sensors if they stop responding. If that doesn't recover them
-within 30 seconds, the sensor failure indicator is set and the ESP32 reboots (at most every 10 minutes), power cycling
-the sensors on the way up. A detected leak stays latched across reboots and power loss.
+To help with resiliency, the ESP32 reinitializes the sensor if it stops responding. If that doesn't recover it within
+30 seconds, the sensor failure indicator is set and the ESP32 reboots (at most every 10 minutes), power cycling the
+sensor on the way up. A detected leak stays latched across reboots and power loss.
 
 Leaks too slow to move the meter every `flow_interval_s` are still caught by monitors with a zero threshold, as long as
 the meter moves at least every `flowmon_gap_s`.
@@ -97,7 +100,7 @@ Hitting the "clear leak" button will automatically zero out the flow simulator.
 
 Testing the burst heuristics is more involved. The easiest way is to target a burst flow rate that can be quickly
 achieved by something you control -- be it a garden hose nozzle, a washing machine, or even an irrigation system. Then,
-increase the `sensor_update_interval_ms` setting until the flow rate is outside the measurable range of the sensors (see
+increase the `sensor_update_interval_ms` setting until the flow rate is outside the measurable range of the sensor (see
 the `flow_max` calculation). Once you've installed the updated image, you should be able to trigger the burst heuristics
 by suddenly activating your flow source. You can try different update intervals to push the sensing into different
 regions of operation. Remember to revert the update interval when you're done testing, otherwise your next shower will
@@ -115,7 +118,7 @@ though, so you should do the math.
 
 You should understand how the system works and convince yourself that you have installed and configured all of the
 requisite hardware and software correctly before relying on it to protect your property. You should test its behavior
-regularly to confirm that the system is active and working, adjusting sensor positions or recalibrating as necessary.
+regularly to confirm that the system is active and working, adjusting the sensor position or recalibrating as necessary.
 You should regularly check that the water controller is functional and able to shut off water.
 
 This software is provided as-is, without warranty of any kind. The author is not liable for any damages or inconveniences caused by the function or non-function of this software. See
