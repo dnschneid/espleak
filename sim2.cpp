@@ -219,6 +219,14 @@ int main(int argc, char **argv) {
       w.run(4, [=](double t) { return min(r, r * (t - s0) / 2); }); w.run(2, [](double) { return 0.0; });
       printf("%g:%s ", r, burst() ? "ALARM" : "-");
     }
+  } else if (test == "deadrec") {
+    // which=0: A dead 60 s; 1: B; 2: both; then 120 s of flow (960 quarter rotations) after they recover
+    for (int s = 0; s < 2; s++) if (which == s || which == 2) w.mag[s].dead = true;
+    w.run(60, [](double) { return 2.0; });
+    for (int s = 0; s < 2; s++) w.mag[s].dead = false;
+    w.run(2, [](double) { return 2.0; });
+    reset(); w.run(120, [](double) { return 2.0; }); w.run(1, [](double) { return 0.0; });
+    printf("deadrec=%d err=%ld active=%d", which, sign * g_quarter_rotations_total - 960, g_active_sensor);
   } else if (test == "fault") {
     // inject the fault, then 300 s of flow at 2 cycles/s (2400 quarter rotations)
     double fr = 2;
@@ -242,7 +250,7 @@ int main(int argc, char **argv) {
     }
     printf("err_at_flag=%ld err=%ld active=%d", at_flag, err, g_active_sensor);
   }
-  bool healthy = test != "fault";
+  bool healthy = test != "fault" && test != "deadrec";
   if (healthy) {
     for (int s = 0; s < 2; s++) if (flags[s].t >= 0) printf(" FALSEFLAG%c=%s@%.0f", 'A' + s, flags[s].why.c_str(), flags[s].t);
   }

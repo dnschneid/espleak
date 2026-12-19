@@ -10,12 +10,12 @@ backfwd seed=2 orient=2 cal=11 caltime=48s sign=-1 net_err=0 brev=11 status="A: 
 backfwd seed=2 orient=3 cal=11 caltime=56s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=2 orient=4 cal=11 caltime=48s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=2 orient=5 cal=11 caltime=48s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=0 cal=11 caltime=53s sign=+1 net_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=1 cal=11 caltime=52s sign=+1 net_err=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=2 cal=11 caltime=45s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=3 cal=11 caltime=52s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=4 cal=11 caltime=45s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-backfwd seed=3 orient=5 cal=11 caltime=45s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=0 cal=11 caltime=59s sign=+1 net_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=1 cal=11 caltime=56s sign=+1 net_err=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=2 cal=11 caltime=53s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=3 cal=11 caltime=53s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=4 cal=11 caltime=47s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+backfwd seed=3 orient=5 cal=11 caltime=46s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=4 orient=0 cal=11 caltime=53s sign=+1 net_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=4 orient=1 cal=11 caltime=52s sign=+1 net_err=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=4 orient=2 cal=11 caltime=45s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -28,30 +28,30 @@ backfwd seed=5 orient=2 cal=11 caltime=55s sign=-1 net_err=0 brev=11 status="A: 
 backfwd seed=5 orient=3 cal=11 caltime=56s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=5 orient=4 cal=11 caltime=49s sign=-1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 backfwd seed=5 orient=5 cal=11 caltime=47s sign=+1 net_err=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=1 orient=0 cal=11 caltime=64s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=1 orient=0 cal=11 caltime=64s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=1 cal=11 caltime=63s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=2 cal=11 caltime=53s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=3 cal=11 caltime=63s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=4 cal=11 caltime=54s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=1 orient=5 cal=11 caltime=55s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=1 orient=5 cal=11 caltime=55s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=0 cal=11 caltime=57s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=1 cal=11 caltime=55s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=2 cal=11 caltime=48s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=3 cal=11 caltime=56s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=2 orient=4 cal=11 caltime=48s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=2 orient=5 cal=11 caltime=48s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=0 cal=11 caltime=53s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=1 cal=11 caltime=52s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=2 cal=11 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=3 cal=11 caltime=52s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=4 cal=11 caltime=45s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=3 orient=5 cal=11 caltime=45s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=2 orient=4 cal=11 caltime=48s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=2 orient=5 cal=11 caltime=48s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=0 cal=11 caltime=59s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=1 cal=11 caltime=56s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=2 cal=11 caltime=53s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=3 cal=11 caltime=53s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=4 cal=11 caltime=47s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=3 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=0 cal=11 caltime=53s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=1 cal=11 caltime=52s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=4 orient=2 cal=11 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=4 orient=2 cal=11 caltime=45s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=3 cal=11 caltime=52s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=4 cal=11 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=4 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=4 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=0 cal=11 caltime=62s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=1 cal=11 caltime=58s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=2 cal=11 caltime=55s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -70,12 +70,12 @@ drift seed=2 orient=2 cal=11 caltime=48s sign=-1 k0.5:err=0 k2:err=0  brev=11 st
 drift seed=2 orient=3 cal=11 caltime=56s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 drift seed=2 orient=4 cal=11 caltime=48s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 drift seed=2 orient=5 cal=11 caltime=48s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=0 cal=11 caltime=53s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=1 cal=11 caltime=52s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=2 cal=11 caltime=45s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=3 cal=11 caltime=52s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=4 cal=11 caltime=45s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-drift seed=3 orient=5 cal=11 caltime=45s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=0 cal=11 caltime=59s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=1 cal=11 caltime=56s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=2 cal=11 caltime=53s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=3 cal=11 caltime=53s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=4 cal=11 caltime=47s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+drift seed=3 orient=5 cal=11 caltime=46s sign=+1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 drift seed=4 orient=0 cal=11 caltime=53s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 drift seed=4 orient=1 cal=11 caltime=52s sign=+1 k0.5:err=0 k2:err=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 drift seed=4 orient=2 cal=11 caltime=45s sign=-1 k0.5:err=0 k2:err=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -100,12 +100,12 @@ leak seed=2 orient=2 cal=11 caltime=48s sign=-1 first_step=6s leak1h_err=1 brev=
 leak seed=2 orient=3 cal=11 caltime=56s sign=+1 first_step=20s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 leak seed=2 orient=4 cal=11 caltime=48s sign=-1 first_step=10s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 leak seed=2 orient=5 cal=11 caltime=48s sign=+1 first_step=24s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=0 cal=11 caltime=53s sign=+1 first_step=3s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=1 cal=11 caltime=52s sign=+1 first_step=17s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=2 cal=11 caltime=45s sign=-1 first_step=5s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=3 cal=11 caltime=52s sign=+1 first_step=20s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=4 cal=11 caltime=45s sign=-1 first_step=9s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-leak seed=3 orient=5 cal=11 caltime=45s sign=+1 first_step=24s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=0 cal=11 caltime=59s sign=+1 first_step=3s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=1 cal=11 caltime=56s sign=+1 first_step=18s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=2 cal=11 caltime=53s sign=-1 first_step=6s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=3 cal=11 caltime=53s sign=+1 first_step=20s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=4 cal=11 caltime=47s sign=-1 first_step=10s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+leak seed=3 orient=5 cal=11 caltime=46s sign=+1 first_step=24s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 leak seed=4 orient=0 cal=11 caltime=53s sign=+1 first_step=3s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 leak seed=4 orient=1 cal=11 caltime=52s sign=+1 first_step=17s leak1h_err=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 leak seed=4 orient=2 cal=11 caltime=45s sign=-1 first_step=5s leak1h_err=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -130,12 +130,12 @@ osc seed=2 orient=2 cal=11 caltime=48s sign=-1 osc5:net=0 osc20:net=0 osc45:net=
 osc seed=2 orient=3 cal=11 caltime=56s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 osc seed=2 orient=4 cal=11 caltime=48s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 osc seed=2 orient=5 cal=11 caltime=48s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=0 cal=11 caltime=53s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=1 cal=11 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=2 cal=11 caltime=45s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=3 cal=11 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=4 cal=11 caltime=45s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-osc seed=3 orient=5 cal=11 caltime=45s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=0 cal=11 caltime=59s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=1 cal=11 caltime=56s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=2 cal=11 caltime=53s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=3 cal=11 caltime=53s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=4 cal=11 caltime=47s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+osc seed=3 orient=5 cal=11 caltime=46s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 osc seed=4 orient=0 cal=11 caltime=53s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 osc seed=4 orient=1 cal=11 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 osc seed=4 orient=2 cal=11 caltime=45s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -160,12 +160,12 @@ recal seed=2 orient=2 cal=11 caltime=48s sign=-1 sign2=-1 brev=11 status="A: ok,
 recal seed=2 orient=3 cal=11 caltime=56s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 recal seed=2 orient=4 cal=11 caltime=48s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 recal seed=2 orient=5 cal=11 caltime=48s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=0 cal=11 caltime=53s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=1 cal=11 caltime=52s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=2 cal=11 caltime=45s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=3 cal=11 caltime=52s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=4 cal=11 caltime=45s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-recal seed=3 orient=5 cal=11 caltime=45s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=0 cal=11 caltime=59s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=1 cal=11 caltime=56s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=2 cal=11 caltime=53s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=3 cal=11 caltime=53s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=4 cal=11 caltime=47s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+recal seed=3 orient=5 cal=11 caltime=46s sign=+1 sign2=+1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 recal seed=4 orient=0 cal=11 caltime=53s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 recal seed=4 orient=1 cal=11 caltime=52s sign=+1 sign2=+1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 recal seed=4 orient=2 cal=11 caltime=45s sign=-1 sign2=-1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
@@ -190,12 +190,12 @@ still seed=2 orient=2 cal=11 caltime=48s sign=-1 worst_net=1 brev=11 status="A: 
 still seed=2 orient=3 cal=11 caltime=56s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 still seed=2 orient=4 cal=11 caltime=48s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 still seed=2 orient=5 cal=11 caltime=48s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=0 cal=11 caltime=53s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=1 cal=11 caltime=52s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=2 cal=11 caltime=45s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=3 cal=11 caltime=52s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=4 cal=11 caltime=45s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-still seed=3 orient=5 cal=11 caltime=45s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=0 cal=11 caltime=59s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=1 cal=11 caltime=56s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=2 cal=11 caltime=53s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=3 cal=11 caltime=53s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=4 cal=11 caltime=47s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+still seed=3 orient=5 cal=11 caltime=46s sign=+1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 still seed=4 orient=0 cal=11 caltime=53s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 still seed=4 orient=1 cal=11 caltime=52s sign=+1 worst_net=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
 still seed=4 orient=2 cal=11 caltime=45s sign=-1 worst_net=1 brev=11 status="A: ok, B: ok" reboots=0 errors=0

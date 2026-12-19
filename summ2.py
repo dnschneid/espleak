@@ -43,3 +43,13 @@ for (kind, on), rs in sorted(rows.items()):
     print(f'{kind:9} {on} {len(rs):3} {right:5} {wrong:5} {none:4}  {str(reasons):32} '
           f'{(f"{st.median(ts):.1f}/{max(ts):.1f}" if ts else "-"):22} {f"{st.median(errs)}/{max(errs, key=abs)}":24} '
           f'{dict(collections.Counter(a for _, _, a in rs))}')
+print()
+dr = collections.defaultdict(list)
+for l in open(f'{d}/deadrec.txt'):
+    dr[int(re.search(r'deadrec=(\d)', l).group(1))].append(l)
+for which, ls in sorted(dr.items()):
+    print(f'deadrec {"AB"[which] if which < 2 else "both"}: count error',
+          dict(collections.Counter(re.search(r' err=(-?\d+)', l).group(1) for l in ls)),
+          'active', dict(collections.Counter(re.search(r'active=(-?\d+)', l).group(1) for l in ls)),
+          'status', dict(collections.Counter(re.search(r'status="([^"]*)"', l).group(1) for l in ls)),
+          'reboots', sum('reboots=0' not in l for l in ls))

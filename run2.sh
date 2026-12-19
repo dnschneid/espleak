@@ -14,3 +14,5 @@ for t in backfwd osc still leak drift recal burst; do for s in 1 2 3 4 5; do for
 for s in 1 2 3 4 5; do for o in 0 1 2 3 4 5; do echo "rate $s $o"; done; done | xargs -P16 -n3 "$O/sim2" | sort > "$O/rate.txt"
 for f in stuck noise10 collapse dead drop weak; do for which in 0 1; do for s in 1 2 3 4 5; do for o in 0 1 2 3 4 5; do
   echo "fault $s $o $f $which"; done; done; done; done | xargs -P16 -n5 "$O/sim2" | sort > "$O/faults.txt"
+for which in 0 1 2; do for s in 1 2 3 4 5; do for o in 0 1 2 3 4 5; do
+  echo "deadrec $s $o - $which"; done; done; done | xargs -P16 -n5 "$O/sim2" | sort > "$O/deadrec.txt"
