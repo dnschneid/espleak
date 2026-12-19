@@ -18,7 +18,7 @@ substitutions:
   i2c_a_sda: GPIO13  # sensor A I2C data
   i2c_b_scl: GPIO14  # sensor B I2C clock
   i2c_b_sda: GPIO15  # sensor B I2C data
-  leak_out:  GPIO5   # leak detected output, active-high output
+  leak_out:  GPIO5   # leak detected output, active-low output
   qmc_off:   GPIO4   # sensor power-down signal, active-high output
   led:       GPIO2   # status LED, active-high output
   button:    GPIO34  # on-device clear/reset button, active-low input
@@ -74,6 +74,8 @@ substitutions:
   flowmon_warn_s_factor: '0.05'
   flowmon_warn_thresh_factor: '0.9'
   sample_rate_safety_factor: '0.95'
+  flowmon_gap_s: '60'  # zero-threshold monitors bridge gaps without flow up to this long, so that slow leaks that
+                       # don't move the meter every ${flow_interval_s}s are still detected
 
   # burstmon: performs pipe burst detection by monitoring sensors for abnormal behavior
   # Burst pipes pose an issue for detection, as the flow rates quickly get unreasonably large for our sample rates
@@ -97,24 +99,36 @@ substitutions:
                             # setting to 1 may also trigger at flows beyond flow_max/2
 
 
+# NOTE: if your config also uses on_boot, it must be in list form, or it will replace these.
 esphome:
+  min_version: "2026.5.0"
   on_boot:
-    then:
-      - lambda: App.set_loop_interval(0);
-      - button.press: leak_clear
-
-
-# Quiet qmc5883l logging to speed it up
-logger:
-  logs:
-    qmc5883l: WARN
-
-
-# Pull in external versions of i2c and qmc5883l with added resiliency features
-external_components:
-  - source: github://dnschneid/esphome@i2creset
-    components: [ i2c, qmc5883l ]
-    refresh: 60s
+    # Before the I2C buses are set up (priority 1000), power-cycle the sensors. The bus is held low while the sensors
+    # are off so that they can't be back-powered through the pull-ups.
+    - priority: 1001
+      then:
+        - lambda: |-
+            const char *pins[] = {"${qmc_off}", "${i2c_a_scl}", "${i2c_a_sda}", "${i2c_b_scl}", "${i2c_b_sda}"};
+            gpio_num_t num[5];
+            for (int i = 0; i < 5; i++) {
+              num[i] = (gpio_num_t) atoi(pins[i] + strcspn(pins[i], "0123456789"));
+              gpio_reset_pin(num[i]);
+              gpio_set_direction(num[i], GPIO_MODE_OUTPUT);
+              gpio_set_level(num[i], i == 0);
+            }
+            delay(25);
+            gpio_set_level(num[0], 0);
+            for (int i = 1; i < 5; i++) {
+              gpio_set_direction(num[i], GPIO_MODE_INPUT);
+            }
+    - then:
+        - lambda: |-
+            if (id(leak_latched)) {
+              id(leak_detected).publish_state(true);
+              id(leak_trigger).publish_state("latched before reboot");
+            } else {
+              id(leak_clear).press();
+            }
 
 
 globals:
@@ -146,6 +160,10 @@ globals:
     type: float
     restore_value: no
     initial_value: '0'
+  - id: leak_latched
+    type: bool
+    restore_value: yes
+    initial_value: 'false'
 
 
 api:
@@ -200,9 +218,15 @@ binary_sensor:
     on_press:
       then:
         - output.turn_on: leak_out
+        - globals.set:
+            id: leak_latched
+            value: 'true'
     on_release:
       then:
         - output.turn_off: leak_out
+        - globals.set:
+            id: leak_latched
+            value: 'false'
 
   - platform: template
     id: leak_warning
@@ -283,23 +307,16 @@ button:
     disabled_by_default: true
     on_press:
       then:
+        # Reinitialize the sensors. If that doesn't work, the flow monitor eventually reboots to power-cycle them.
         - lambda: |-
-            id(qmc_a).stop_poller();
-            id(qmc_b).stop_poller();
-            id(sensor_flow).stop_poller();
-            id(i2c_a).discharge();
-            id(i2c_b).discharge();
-        - output.turn_on: qmc_off
-        - delay: 25ms
-        - output.turn_off: qmc_off
-        - lambda: |-
-            id(i2c_a).setup();
-            id(i2c_b).setup();
-            id(qmc_a).call_setup();
-            id(qmc_b).call_setup();
-            id(qmc_a).start_poller();
-            id(qmc_b).start_poller();
-            id(sensor_flow).start_poller();
+            for (auto qmc : {id(qmc_a), id(qmc_b)}) {
+              if (qmc->is_failed()) {
+                qmc->reset_to_construction_state();
+                qmc->call();
+              } else {
+                qmc->call_setup();
+              }
+            }
 
 i2c:
   - id: i2c_a
@@ -406,6 +423,8 @@ sensor:
       static float warn_clear_s = 0;
       static int zero_flow_run = 0;
       static int reset_state = 0;
+      static float dead_s = 0;
+      static float quiet_s[count];
       static float max_sample_rate = 0;
       static float max_flow = ${flow_epsilon};
       float flow = (id(quarter_rotations_flow) + id(simulate_flow).state) * ${flow_epsilon};
@@ -419,6 +438,7 @@ sensor:
         for (int i = 0; i < count; i++) {
           t[i] = cfg[i*2+1];
           max_flow = max(max_flow, cfg[i*2]);
+          quiet_s[i] = INFINITY;
         }
         reset_state = 1;
         return NAN;
@@ -428,6 +448,16 @@ sensor:
         // Restart the sensors if sample rate is zero
         id(errors) += 1;
         id(qmc_restart).press();
+      }
+      if (rate) {
+        dead_s = 0;
+      } else if ((dead_s += ${flow_interval_s}) >= 30) {
+        // Sensors are not recovering: flag it, and power-cycle them via a reboot (at most every 10 minutes)
+        id(sensor_failure).publish_state(true);
+        if (millis() > 600000) {
+          ESP_LOGW("sensors", "no samples for %gs; rebooting", dead_s);
+          App.safe_reboot();
+        }
       }
       max_sample_rate = max(max_sample_rate, rate);
       id(sensor_sample_rate).publish_state(rate);
@@ -446,8 +476,9 @@ sensor:
           float thresh = cfg[i*2];
           float dur_s = cfg[i*2+1];
           bool update_text = false;
-          if (thresh >= 0 && flow > thresh ||
-              thresh <= 0 && flow < thresh) {
+          bool over = thresh >= 0 && flow > thresh || thresh <= 0 && flow < thresh;
+          quiet_s[i] = over ? 0 : quiet_s[i] + ${flow_interval_s};
+          if (over || !thresh && quiet_s[i] <= ${flowmon_gap_s}) {
             // avoid the case where poor sample rates alias normal flows to look negative
             if (thresh >= 0 || rate >= max_sample_rate * sample_rate_safety_factor) {
               t[i] -= ${flow_interval_s};

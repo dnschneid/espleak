@@ -47,7 +47,7 @@ There are some useful services too:
 
 Finally, there are a few hidden entities that can be enabled as needed:
  * The on-board button status
- * A button to restart the sensors (normally this is done automatically upon sensor error)
+ * A button to reinitialize the sensors (normally this is done automatically upon sensor error)
  * A number input to simulate additional flow, for testing thresholds
 
 espleak will self-calibrate when first installed, and whenever the recalibrate button is pressed. Ensure no water is
@@ -77,9 +77,12 @@ abnormal sensor data and will trigger the same mitigation mechanism.
 
 See the yaml comments for more details on configuring the monitors.
 
-To help with resiliency, the ESP32 can power cycle and reconfigure the sensors to recover from bus or sensor errors. At
-the moment, this requires modified versions of the `i2c_bus` and `qmc5883l` components, which are hosted at
-[dnschneid/esphome@i2creset](https://github.com/dnschneid/esphome/tree/i2creset) and pulled in by `espleak.yaml`.
+To help with resiliency, the ESP32 reinitializes the sensors if they stop responding. If that doesn't recover them
+within 30 seconds, the sensor failure indicator is set and the ESP32 reboots (at most every 10 minutes), power cycling
+the sensors on the way up. A detected leak stays latched across reboots and power loss.
+
+Leaks too slow to move the meter every `flow_interval_s` are still caught by monitors with a zero threshold, as long as
+the meter moves at least every `flowmon_gap_s`.
 
 
 ## How do I test it?
