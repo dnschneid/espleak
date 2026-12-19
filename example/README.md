@@ -19,9 +19,6 @@ tested successfully at 150KHz bus speeds with a 60ft CAT6 cable, but it should b
 
 ## Overview
 
-Note: this example was built when espleak used two sensors. espleak now uses a single sensor on the A connections
-(SDA-A/SCL-A); the B sensor and its wiring can be left out. The sensor no longer needs to lie flat against the meter.
-
 The ESP32 board lives with the Bulldog controller and backup battery in the weatherproof box. An IO board provides the
 interfacing between the ESP32 and the Bulldog controller (via an optoisolator and the 2.5mm TS cable), as well as an LED
 for status. The IO board also provides the power switch and stronger pull-up resistors for the two sensors, which
@@ -68,8 +65,8 @@ you're trying to fiddle with the individual wires, but is harmless to you and el
 
 ## Sensor modules
 
-The most sensitive part of the QMC5883L module is the top of the IC itself. This is the Z axis, and the goal is to get
-that flat up against and as close to the spinning magnet as possible. The PCA9515A module should be mounted on the
+espleak reads all three axes, so the module's orientation doesn't matter; the goal is to get the QMC5883L IC as close
+to the spinning magnet as possible. The PCA9515A module should be mounted on the
 backside of the QMC5883L module, so that it's not between the QMC5883L IC and the meter.
 
 Conveniently, the QMC5883L module's thru-hole header matches the pinout of the PCA9515A module. You can put a row of 4x
@@ -89,9 +86,10 @@ less robust than the direct connection and probably not worth the effort.
 
 ## Mounting the sensors
 
-The sensors should be spaced apart so that when they wrap around the base of the meter (the metal portion, not the upper
-dial body portion), they are 90 degrees apart from each other. CAT6 is pretty stiff so you'll need to fiddle with the
-wires a bit to get the sensors the right distance apart. Once you have established that gap, run the modules and the
+The sensors wrap around the base of the meter (the metal portion, not the upper dial body portion). They work
+independently, so their spacing doesn't matter much; this build put them 90 degrees apart, which was required when
+espleak only used one axis of each. CAT6 is pretty stiff so you'll need to fiddle with the wires a bit to get the
+sensors where you want them. Once you have established that gap, run the modules and the
 CAT6 into a continuous length of heatshrink tubing. The tubing should extend past the modules and separated wires on
 both sides so that when you shrink it with a heat gun, it completely closes up on itself on one side, and tightly
 encloses the CAT6 cable on the other, forming a decent seal. Shrink the tubing on the far side of the sensor (the
