@@ -13,10 +13,8 @@
 
 substitutions:
   # Critical configuration
-  i2c_a_scl: GPIO16
-  i2c_a_sda: GPIO13
-  i2c_b_scl: GPIO14
-  i2c_b_sda: GPIO15
+  i2c_scl:   GPIO16
+  i2c_sda:   GPIO13
   leak_out:  GPIO5
   qmc_off:   GPIO4
   led:       GPIO2

@@ -19,6 +19,9 @@ tested successfully at 150KHz bus speeds with a 60ft CAT6 cable, but it should b
 
 ## Overview
 
+Note: this example was built when espleak used two sensors. espleak now uses a single sensor on the A connections
+(SDA-A/SCL-A); the B sensor and its wiring can be left out. The sensor no longer needs to lie flat against the meter.
+
 The ESP32 board lives with the Bulldog controller and backup battery in the weatherproof box. An IO board provides the
 interfacing between the ESP32 and the Bulldog controller (via an optoisolator and the 2.5mm TS cable), as well as an LED
 for status. The IO board also provides the power switch and stronger pull-up resistors for the two sensors, which
