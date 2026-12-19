@@ -1,0 +1,30 @@
+rate seed=1 orient=0 CAL_FAIL failure=1
+rate seed=1 orient=1 CAL_FAIL failure=1
+rate seed=1 orient=2 CAL_FAIL failure=1
+rate seed=1 orient=3 CAL_FAIL failure=1
+rate seed=1 orient=4 caltime=165s sign=-1 5:0 10:0 15:0 20:-20 25:-60 30:-112 35:-320B 40:-848B 42:-1040B 44:-1380B 46:-1544B 48:-1780B 50:-2076B 52:-2196B 54:-2496B 56:-2516B 58:-2924B 60:-3012B 62:-3236B 64:-3432B 66:-3371B 68:-3360B 70:-3217B 72:-3072B 74:-2996B 76:-2939B 78:-2905B 80:-3284B  errors=0
+rate seed=1 orient=5 caltime=158s sign=+1 5:1 10:-1 15:-12 20:-36 25:-43 30:-128 35:-316B 40:-972B 42:-1152B 44:-1636 46:-1712B 48:-2024B 50:-2180B 52:-2392B 54:-2720B 56:-2660B 58:-3000B 60:-3204B 62:-3388B 64:-3536B 66:-3400B 68:-3416B 70:-3204B 72:-3004B 74:-2976B 76:-2780B 78:-2932B 80:-3244B  errors=0
+rate seed=2 orient=0 CAL_FAIL failure=1
+rate seed=2 orient=1 CAL_FAIL failure=1
+rate seed=2 orient=2 CAL_FAIL failure=1
+rate seed=2 orient=3 CAL_FAIL failure=1
+rate seed=2 orient=4 caltime=174s sign=-1 5:0 10:0 15:-8 20:-64 25:-148 30:-308 35:-648B 40:-1232B 42:-1432B 44:-1592B 46:-1692B 48:-1920B 50:-2076B 52:-2316B 54:-2524B 56:-2796B 58:-2992B 60:-3088B 62:-3268B 64:-3548B 66:-3624B 68:-3600B 70:-3532B 72:-3372B 74:-3200B 76:-3131B 78:-3093B 80:-3119B  errors=0
+rate seed=2 orient=5 caltime=167s sign=+1 5:0 10:0 15:0 20:-31 25:-100 30:-204 35:-400B 40:-688B 42:-932B 44:-1128B 46:-1404B 48:-1608B 50:-1744B 52:-1908B 54:-2224B 56:-2460B 58:-2688B 60:-2800B 62:-3016B 64:-3200B 66:-3308B 68:-3236B 70:-3300B 72:-3244B 74:-3068B 76:-3084B 78:-2880B 80:-2860B  errors=0
+rate seed=3 orient=0 CAL_FAIL failure=1
+rate seed=3 orient=1 CAL_FAIL failure=1
+rate seed=3 orient=2 CAL_FAIL failure=1
+rate seed=3 orient=3 CAL_FAIL failure=1
+rate seed=3 orient=4 caltime=180s sign=-1 5:0 10:0 15:-16 20:-76 25:-196 30:-388 35:-748 40:-1356B 42:-1540B 44:-1760B 46:-1920B 48:-2076B 50:-2208B 52:-2459B 54:-2593B 56:-2855B 58:-3033B 60:-3272B 62:-3471B 64:-3588B 66:-3660B 68:-3657B 70:-3572B 72:-3400B 74:-3555B 76:-3144B 78:-3089B 80:-3240B  errors=0
+rate seed=3 orient=5 caltime=169s sign=+1 5:0 10:0 15:0 20:-56 25:-220 30:-284 35:-576 40:-1015B 42:-1328B 44:-1636B 46:-1716B 48:-1924B 50:-2060B 52:-2284B 54:-2532B 56:-2644B 58:-2996B 60:-3156B 62:-3212B 64:-3548B 66:-3588B 68:-3512B 70:-3512B 72:-3312B 74:-3180B 76:-3100B 78:-3096B 80:-3036B  errors=0
+rate seed=4 orient=0 CAL_FAIL failure=1
+rate seed=4 orient=1 CAL_FAIL failure=1
+rate seed=4 orient=2 CAL_FAIL failure=1
+rate seed=4 orient=3 CAL_FAIL failure=1
+rate seed=4 orient=4 CAL_FAIL failure=1
+rate seed=4 orient=5 CAL_FAIL failure=1
+rate seed=5 orient=0 CAL_FAIL failure=1
+rate seed=5 orient=1 CAL_FAIL failure=1
+rate seed=5 orient=2 CAL_FAIL failure=1
+rate seed=5 orient=3 CAL_FAIL failure=1
+rate seed=5 orient=4 caltime=163s sign=-1 5:0 10:0 15:-4 20:-52 25:-160 30:-240 35:-412B 40:-824B 42:-1127B 44:-1525B 46:-1712B 48:-1884B 50:-2176B 52:-2368B 54:-2480B 56:-2684B 58:-2964B 60:-3079B 62:-3269B 64:-3368B 66:-3419B 68:-3288B 70:-3449B 72:-3296B 74:-3068B 76:-3044B 78:-2947B 80:-2976B  errors=0
+rate seed=5 orient=5 caltime=155s sign=+1 5:0 10:0 15:0 20:-23 25:-156 30:-200 35:-352 40:-720B 42:-1080B 44:-1324B 46:-1652B 48:-1884B 50:-2084B 52:-2288B 54:-2452B 56:-2728B 58:-2960B 60:-3112B 62:-3164B 64:-3320B 66:-3456B 68:-3216B 70:-3400B 72:-3292B 74:-3076B 76:-2908B 78:-2860B 80:-2800B  errors=0

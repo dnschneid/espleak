@@ -1,0 +1,240 @@
+backfwd seed=1 orient=0 caltime=52s sign=+1 net_err=1 errors=0
+backfwd seed=1 orient=1 caltime=49s sign=+1 net_err=0 errors=0
+backfwd seed=1 orient=2 caltime=47s sign=-1 net_err=0 errors=0
+backfwd seed=1 orient=3 caltime=47s sign=+1 net_err=0 errors=0
+backfwd seed=1 orient=4 caltime=42s sign=-1 net_err=0 errors=0
+backfwd seed=1 orient=5 caltime=40s sign=+1 net_err=0 errors=0
+backfwd seed=2 orient=0 caltime=55s sign=+1 net_err=1 errors=0
+backfwd seed=2 orient=1 caltime=52s sign=+1 net_err=0 errors=0
+backfwd seed=2 orient=2 caltime=50s sign=-1 net_err=0 errors=0
+backfwd seed=2 orient=3 caltime=50s sign=+1 net_err=0 errors=0
+backfwd seed=2 orient=4 caltime=44s sign=-1 net_err=0 errors=0
+backfwd seed=2 orient=5 caltime=43s sign=+1 net_err=0 errors=0
+backfwd seed=3 orient=0 caltime=57s sign=+1 net_err=1 errors=0
+backfwd seed=3 orient=1 caltime=53s sign=+1 net_err=0 errors=0
+backfwd seed=3 orient=2 caltime=51s sign=-1 net_err=0 errors=0
+backfwd seed=3 orient=3 caltime=51s sign=+1 net_err=0 errors=0
+backfwd seed=3 orient=4 caltime=45s sign=-1 net_err=0 errors=0
+backfwd seed=3 orient=5 caltime=43s sign=+1 net_err=0 errors=0
+backfwd seed=4 orient=0 caltime=60s sign=+1 net_err=1 errors=0
+backfwd seed=4 orient=1 caltime=56s sign=+1 net_err=0 errors=0
+backfwd seed=4 orient=2 caltime=54s sign=-1 net_err=0 errors=0
+backfwd seed=4 orient=3 caltime=54s sign=+1 net_err=0 errors=0
+backfwd seed=4 orient=4 caltime=48s sign=-1 net_err=0 errors=0
+backfwd seed=4 orient=5 caltime=46s sign=+1 net_err=0 errors=0
+backfwd seed=5 orient=0 caltime=52s sign=+1 net_err=1 errors=0
+backfwd seed=5 orient=1 caltime=48s sign=+1 net_err=0 errors=0
+backfwd seed=5 orient=2 caltime=46s sign=-1 net_err=0 errors=0
+backfwd seed=5 orient=3 caltime=47s sign=+1 net_err=0 errors=0
+backfwd seed=5 orient=4 caltime=42s sign=-1 net_err=0 errors=0
+backfwd seed=5 orient=5 caltime=40s sign=+1 net_err=0 errors=0
+burst seed=1 orient=0 caltime=52s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=1 orient=1 caltime=49s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=1 orient=2 caltime=47s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=1 orient=3 caltime=47s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=1 orient=4 caltime=42s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=1 orient=5 caltime=40s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=0 caltime=55s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=1 caltime=52s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=2 caltime=50s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=3 caltime=50s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=4 caltime=44s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=2 orient=5 caltime=43s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=0 caltime=57s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=1 caltime=53s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=2 caltime=51s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=3 caltime=51s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=4 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=3 orient=5 caltime=43s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=0 caltime=60s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=1 caltime=56s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=2 caltime=54s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=3 caltime=54s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=4 caltime=48s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=4 orient=5 caltime=46s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=0 caltime=52s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=1 caltime=48s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=2 caltime=46s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=3 caltime=47s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=4 caltime=42s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  errors=0
+burst seed=5 orient=5 caltime=40s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  errors=0
+drift seed=1 orient=0 caltime=52s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=1 orient=1 caltime=49s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=1 orient=2 caltime=47s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=1 orient=3 caltime=47s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=1 orient=4 caltime=42s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=1 orient=5 caltime=40s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=0 caltime=55s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=1 caltime=52s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=2 caltime=50s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=3 caltime=50s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=4 caltime=44s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=2 orient=5 caltime=43s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=0 caltime=57s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=1 caltime=53s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=2 caltime=51s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=3 caltime=51s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=4 caltime=45s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=3 orient=5 caltime=43s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=0 caltime=60s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=1 caltime=56s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=2 caltime=54s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=3 caltime=54s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=4 caltime=48s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=4 orient=5 caltime=46s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=-1  errors=0
+drift seed=5 orient=0 caltime=52s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=5 orient=1 caltime=48s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=5 orient=2 caltime=46s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=5 orient=3 caltime=47s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=5 orient=4 caltime=42s sign=-1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+drift seed=5 orient=5 caltime=40s sign=+1 k0.5:err=0 k1:err=0 k2:err=0 k4:err=0  errors=0
+leak seed=1 orient=0 caltime=52s sign=+1 first_step=3s errors=0
+leak seed=1 orient=1 caltime=49s sign=+1 first_step=18s errors=0
+leak seed=1 orient=2 caltime=47s sign=-1 first_step=5s errors=0
+leak seed=1 orient=3 caltime=47s sign=+1 first_step=20s errors=0
+leak seed=1 orient=4 caltime=42s sign=-1 first_step=10s errors=0
+leak seed=1 orient=5 caltime=40s sign=+1 first_step=24s errors=0
+leak seed=2 orient=0 caltime=55s sign=+1 first_step=3s errors=0
+leak seed=2 orient=1 caltime=52s sign=+1 first_step=18s errors=0
+leak seed=2 orient=2 caltime=50s sign=-1 first_step=5s errors=0
+leak seed=2 orient=3 caltime=50s sign=+1 first_step=20s errors=0
+leak seed=2 orient=4 caltime=44s sign=-1 first_step=10s errors=0
+leak seed=2 orient=5 caltime=43s sign=+1 first_step=24s errors=0
+leak seed=3 orient=0 caltime=57s sign=+1 first_step=3s errors=0
+leak seed=3 orient=1 caltime=53s sign=+1 first_step=18s errors=0
+leak seed=3 orient=2 caltime=51s sign=-1 first_step=6s errors=0
+leak seed=3 orient=3 caltime=51s sign=+1 first_step=20s errors=0
+leak seed=3 orient=4 caltime=45s sign=-1 first_step=10s errors=0
+leak seed=3 orient=5 caltime=43s sign=+1 first_step=24s errors=0
+leak seed=4 orient=0 caltime=60s sign=+1 first_step=3s errors=0
+leak seed=4 orient=1 caltime=56s sign=+1 first_step=18s errors=0
+leak seed=4 orient=2 caltime=54s sign=-1 first_step=5s errors=0
+leak seed=4 orient=3 caltime=54s sign=+1 first_step=20s errors=0
+leak seed=4 orient=4 caltime=48s sign=-1 first_step=10s errors=0
+leak seed=4 orient=5 caltime=46s sign=+1 first_step=24s errors=0
+leak seed=5 orient=0 caltime=52s sign=+1 first_step=3s errors=0
+leak seed=5 orient=1 caltime=48s sign=+1 first_step=17s errors=0
+leak seed=5 orient=2 caltime=46s sign=-1 first_step=5s errors=0
+leak seed=5 orient=3 caltime=47s sign=+1 first_step=20s errors=0
+leak seed=5 orient=4 caltime=42s sign=-1 first_step=10s errors=0
+leak seed=5 orient=5 caltime=40s sign=+1 first_step=24s errors=0
+osc seed=1 orient=0 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=1 orient=1 caltime=49s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=1 orient=2 caltime=47s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=1 orient=3 caltime=47s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=1 orient=4 caltime=42s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=1 orient=5 caltime=40s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=0 caltime=55s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=1 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=2 caltime=50s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=3 caltime=50s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=4 caltime=44s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=2 orient=5 caltime=43s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=0 caltime=57s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=1 caltime=53s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=2 caltime=51s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=3 caltime=51s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=4 caltime=45s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=3 orient=5 caltime=43s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=0 caltime=60s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=1 caltime=56s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=2 caltime=54s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=3 caltime=54s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=4 caltime=48s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=4 orient=5 caltime=46s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=0 caltime=52s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=1 caltime=48s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=2 caltime=46s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=3 caltime=47s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=4 caltime=42s sign=-1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+osc seed=5 orient=5 caltime=40s sign=+1 osc5:net=0 osc20:net=0 osc45:net=0 osc90:net=0  errors=0
+recal seed=1 orient=0 caltime=52s sign=+1 sign2=+1 errors=0
+recal seed=1 orient=1 caltime=49s sign=+1 sign2=+1 errors=0
+recal seed=1 orient=2 caltime=47s sign=-1 sign2=-1 errors=0
+recal seed=1 orient=3 caltime=47s sign=+1 sign2=+1 errors=0
+recal seed=1 orient=4 caltime=42s sign=-1 sign2=-1 errors=0
+recal seed=1 orient=5 caltime=40s sign=+1 sign2=+1 errors=0
+recal seed=2 orient=0 caltime=55s sign=+1 sign2=+1 errors=0
+recal seed=2 orient=1 caltime=52s sign=+1 sign2=+1 errors=0
+recal seed=2 orient=2 caltime=50s sign=-1 sign2=-1 errors=0
+recal seed=2 orient=3 caltime=50s sign=+1 sign2=+1 errors=0
+recal seed=2 orient=4 caltime=44s sign=-1 sign2=-1 errors=0
+recal seed=2 orient=5 caltime=43s sign=+1 sign2=+1 errors=0
+recal seed=3 orient=0 caltime=57s sign=+1 sign2=+1 errors=0
+recal seed=3 orient=1 caltime=53s sign=+1 sign2=+1 errors=0
+recal seed=3 orient=2 caltime=51s sign=-1 sign2=-1 errors=0
+recal seed=3 orient=3 caltime=51s sign=+1 sign2=+1 errors=0
+recal seed=3 orient=4 caltime=45s sign=-1 sign2=-1 errors=0
+recal seed=3 orient=5 caltime=43s sign=+1 sign2=+1 errors=0
+recal seed=4 orient=0 caltime=60s sign=+1 sign2=+1 errors=0
+recal seed=4 orient=1 caltime=56s sign=+1 sign2=+1 errors=0
+recal seed=4 orient=2 caltime=54s sign=-1 sign2=-1 errors=0
+recal seed=4 orient=3 caltime=54s sign=+1 sign2=+1 errors=0
+recal seed=4 orient=4 caltime=48s sign=-1 sign2=-1 errors=0
+recal seed=4 orient=5 caltime=46s sign=+1 sign2=+1 errors=0
+recal seed=5 orient=0 caltime=52s sign=+1 sign2=+1 errors=0
+recal seed=5 orient=1 caltime=48s sign=+1 sign2=+1 errors=0
+recal seed=5 orient=2 caltime=46s sign=-1 sign2=-1 errors=0
+recal seed=5 orient=3 caltime=47s sign=+1 sign2=+1 errors=0
+recal seed=5 orient=4 caltime=42s sign=-1 sign2=-1 errors=0
+recal seed=5 orient=5 caltime=40s sign=+1 sign2=+1 errors=0
+stilldrift seed=1 orient=0 caltime=52s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=1 orient=1 caltime=49s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=1 orient=2 caltime=47s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=1 orient=3 caltime=47s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=1 orient=4 caltime=42s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=1 orient=5 caltime=40s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=0 caltime=55s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=1 caltime=52s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=2 caltime=50s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=3 caltime=50s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=4 caltime=44s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=2 orient=5 caltime=43s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=0 caltime=57s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=1 caltime=53s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=2 caltime=51s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=3 caltime=51s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=4 caltime=45s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=3 orient=5 caltime=43s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=0 caltime=60s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=1 caltime=56s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=2 caltime=54s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=3 caltime=54s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=4 caltime=48s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=4 orient=5 caltime=46s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=0 caltime=52s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=1 caltime=48s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=2 caltime=46s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=3 caltime=47s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=4 caltime=42s sign=-1 k0.25:err=0 k0.5:err=0  errors=0
+stilldrift seed=5 orient=5 caltime=40s sign=+1 k0.25:err=0 k0.5:err=0  errors=0
+still seed=1 orient=0 caltime=52s sign=+1 worst_net=1 errors=0
+still seed=1 orient=1 caltime=49s sign=+1 worst_net=1 errors=0
+still seed=1 orient=2 caltime=47s sign=-1 worst_net=1 errors=0
+still seed=1 orient=3 caltime=47s sign=+1 worst_net=1 errors=0
+still seed=1 orient=4 caltime=42s sign=-1 worst_net=1 errors=0
+still seed=1 orient=5 caltime=40s sign=+1 worst_net=1 errors=0
+still seed=2 orient=0 caltime=55s sign=+1 worst_net=1 errors=0
+still seed=2 orient=1 caltime=52s sign=+1 worst_net=1 errors=0
+still seed=2 orient=2 caltime=50s sign=-1 worst_net=1 errors=0
+still seed=2 orient=3 caltime=50s sign=+1 worst_net=1 errors=0
+still seed=2 orient=4 caltime=44s sign=-1 worst_net=1 errors=0
+still seed=2 orient=5 caltime=43s sign=+1 worst_net=1 errors=0
+still seed=3 orient=0 caltime=57s sign=+1 worst_net=1 errors=0
+still seed=3 orient=1 caltime=53s sign=+1 worst_net=1 errors=0
+still seed=3 orient=2 caltime=51s sign=-1 worst_net=1 errors=0
+still seed=3 orient=3 caltime=51s sign=+1 worst_net=1 errors=0
+still seed=3 orient=4 caltime=45s sign=-1 worst_net=1 errors=0
+still seed=3 orient=5 caltime=43s sign=+1 worst_net=1 errors=0
+still seed=4 orient=0 caltime=60s sign=+1 worst_net=1 errors=0
+still seed=4 orient=1 caltime=56s sign=+1 worst_net=1 errors=0
+still seed=4 orient=2 caltime=54s sign=-1 worst_net=1 errors=0
+still seed=4 orient=3 caltime=54s sign=+1 worst_net=1 errors=0
+still seed=4 orient=4 caltime=48s sign=-1 worst_net=1 errors=0
+still seed=4 orient=5 caltime=46s sign=+1 worst_net=1 errors=0
+still seed=5 orient=0 caltime=52s sign=+1 worst_net=1 errors=0
+still seed=5 orient=1 caltime=48s sign=+1 worst_net=1 errors=0
+still seed=5 orient=2 caltime=46s sign=-1 worst_net=1 errors=0
+still seed=5 orient=3 caltime=47s sign=+1 worst_net=1 errors=0
+still seed=5 orient=4 caltime=42s sign=-1 worst_net=1 errors=0
+still seed=5 orient=5 caltime=40s sign=+1 worst_net=1 errors=0
