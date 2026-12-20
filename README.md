@@ -43,7 +43,7 @@ after calibration, with 300 s of flow at 2 cycles/s: `stuck` (frozen readings), 
 (15% amplitude from the start). Finally, `deadrec` silences A, B or both (`which` 0, 1 or 2) for 60 s of flow, then
 checks counting and status over 120 s after they recover. Single runs: `./sim2 <test> <seed> <orientation> [fault]
 [0|1|2]`, with `V=1` for warnings. `results/dual-sensor/` holds the output for the `dual-sensor` branch at
-413ce09.
+c276802.
 
 The model is idealised: no iron distortion, rotor wobble or true multipole geometry, no I2C faults, and the noise and
 amplitude figures are assumptions rather than measurements of a real meter.
