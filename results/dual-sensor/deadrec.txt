@@ -85,6 +85,6 @@ deadrec seed=5 orient=3 cal=11 caltime=56s sign=+1 deadrec=2 err=0 active=0 brev
 deadrec seed=5 orient=4 cal=11 caltime=49s sign=-1 deadrec=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 deadrec seed=5 orient=4 cal=11 caltime=49s sign=-1 deadrec=1 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 deadrec seed=5 orient=4 cal=11 caltime=49s sign=-1 deadrec=2 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-deadrec seed=5 orient=5 cal=11 caltime=47s sign=+1 deadrec=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
+deadrec seed=5 orient=5 cal=11 caltime=47s sign=+1 deadrec=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 deadrec seed=5 orient=5 cal=11 caltime=47s sign=+1 deadrec=1 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
 deadrec seed=5 orient=5 cal=11 caltime=47s sign=+1 deadrec=2 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0

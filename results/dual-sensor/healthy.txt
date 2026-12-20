@@ -33,12 +33,12 @@ burst seed=1 orient=1 cal=11 caltime=63s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:
 burst seed=1 orient=2 cal=11 caltime=53s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=3 cal=11 caltime=63s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=1 orient=4 cal=11 caltime=54s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=1 orient=5 cal=11 caltime=55s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=1 orient=5 cal=11 caltime=55s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=0 cal=11 caltime=57s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=1 cal=11 caltime=55s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=2 cal=11 caltime=48s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=3 cal=11 caltime=56s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=2 orient=4 cal=11 caltime=48s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=2 orient=4 cal=11 caltime=48s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=2 orient=5 cal=11 caltime=48s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=3 orient=0 cal=11 caltime=59s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=3 orient=1 cal=11 caltime=56s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
@@ -48,10 +48,10 @@ burst seed=3 orient=4 cal=11 caltime=47s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:
 burst seed=3 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=0 cal=11 caltime=53s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=1 cal=11 caltime=52s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=4 orient=2 cal=11 caltime=45s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=4 orient=2 cal=11 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=3 cal=11 caltime=52s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=4 orient=4 cal=11 caltime=45s sign=-1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
-burst seed=4 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
+burst seed=4 orient=5 cal=11 caltime=46s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=0 cal=11 caltime=62s sign=+1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=1 cal=11 caltime=58s sign=+1 20:- 30:- 40:ALARM 55:ALARM 70:ALARM 100:ALARM  brev=00 status="A: ok, B: ok" reboots=0 errors=0
 burst seed=5 orient=2 cal=11 caltime=55s sign=-1 20:- 30:- 40:- 55:ALARM 70:ALARM 100:ALARM  brev=11 status="A: ok, B: ok" reboots=0 errors=0

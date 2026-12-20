@@ -28,7 +28,7 @@ struct { int reboots = 0; void safe_reboot() { reboots++; } } App;
 uint32_t millis() { return now_ms; }
 
 long g_errors, g_quarter_rotations_total, g_quarter_rotations_flow;
-int g_samples[2], g_active_sensor = -1;
+int g_samples[2], g_fresh[2], g_active_sensor = -1;
 float g_qcal[24], g_disarm_s, g_led_level;
 bool g_faulted[2], g_b_reversed;
 Bin g_sensor_failure, g_leak_warning, g_leak_detected;
@@ -44,7 +44,9 @@ struct { void execute(int s, std::string r) {
   sensor_fault(s, r);
 } } g_sensor_fault;
 int restarts[2];
-struct { void execute(int s) { restarts[s]++; } } g_restart_sensor;
+// espleak stops polling a dead sensor between restarts; a restart polls it again
+struct Qmc { bool polling = true; void stop_poller() { polling = false; } } qmc[2], *g_qmc_a = &qmc[0], *g_qmc_b = &qmc[1];
+struct { void execute(int s) { restarts[s]++; qmc[s].polling = true; } } g_restart_sensor;
 #define id(x) g_##x
 
 void sensor_fault(int sensor, std::string reason) {
@@ -129,7 +131,7 @@ struct World {
           m.next_conv += 0.005 * m.clock;
         }
         if (t >= m.next_poll) {
-          if (!m.dead && U(rng) >= m.drop) sensor_update(s, m.held[0], m.held[1], m.held[2]);
+          if (qmc[s].polling && !m.dead && U(rng) >= m.drop) sensor_update(s, m.held[0], m.held[1], m.held[2]);
           std::normal_distribution<double> J(0, 0.0003);
           m.next_poll += 0.005 + J(rng);
         }

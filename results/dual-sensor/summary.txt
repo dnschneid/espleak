@@ -1,7 +1,7 @@
 healthy runs: 240, false flags: 0, calibration failures: 0, reboots: 0
 max exact rate: median 20.0, range 20-25 cycles/s
 backfwd {'1': 5, '0': 25}
-burst {'40': 16, '55': 30, '70': 30, '100': 30} alarms of 30
+burst {'40': 20, '55': 30, '70': 30, '100': 30} alarms of 30
 drift {'k0.5:err=0': 30, 'k2:err=0': 30}
 leak first step median 14.0 s; 1h error {'1': 28, '0': 2}
 osc max |net| 0
@@ -23,6 +23,6 @@ stuck     B  30    30     0    0  {'no samples': 30}               30.5/31.0    
 weak      A  30    24     0    6  {'weak signal': 24}              524.2/897.7            0.0/1                    {1: 30}
 weak      B  30    22     0    8  {'weak signal': 22}              572.9/872.2            0.0/1                    {0: 30}
 
-deadrec A: count error {'0': 29, '1': 1} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
+deadrec A: count error {'0': 30} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
 deadrec B: count error {'0': 30} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
 deadrec both: count error {'0': 30} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
