@@ -101,6 +101,14 @@ Leaks too slow to move the meter every `flow_interval_s` are still caught by mon
 the meter moves at least every `flowmon_gap_s`.
 
 
+## Upgrading
+
+* espleak needs ESPHome 2026.5.0 or later, and no longer needs a modified copy of ESPHome.
+* ESPHome 2026.1.0 removed API passwords. The example now uses API encryption with an `api_key` secret: generate one
+  with `openssl rand -base64 32`, and re-add the device in Home Assistant with that key.
+* If your config has its own `on_boot`, it must be in list form, or it will replace espleak's.
+
+
 ## How do I test it?
 
 Test the flow reporting by filling up a bucket in a fixture and timing how long it takes to fill up. The reported flow
