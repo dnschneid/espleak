@@ -137,6 +137,9 @@ esphome:
             }
 
 
+logger:
+
+
 globals:
   - id: errors
     type: long
