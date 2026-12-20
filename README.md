@@ -77,8 +77,9 @@ Each sensor is calibrated and decoded independently. Sensor A's counts are used 
 otherwise. While both are healthy, their counts are compared: if they drift apart by more than `sensor_diverge_thresh`
 quarter rotations, the sensor whose samples fit its calibration worse is flagged. A sensor is also flagged if it fails
 calibration, or stops producing new samples for 30 seconds (a sensor that only repeats its last sample counts as
-stopped, and is restarted). A flagged sensor is ignored, and the sensor failure indicator set, until the sensors are
-recalibrated or the ESP32 restarts (or, for one that stopped, until it produces samples again). If B sees the rotation
+stopped, and is restarted). A flagged sensor is ignored until the sensors are recalibrated or the ESP32 restarts (or,
+for one that stopped, until it produces samples again). The sensor failure indicator stays set until recalibration or a
+restart, and the sensor status shows each sensor's current state. If B sees the rotation
 reversed relative to A, espleak notices the first time water flows and compensates. The comparison assumes the field at
 both sensors cycles once per rotation of the magnet, as it does for the usual two-pole magnet.
 

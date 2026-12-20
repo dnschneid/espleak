@@ -128,6 +128,7 @@ esphome:
             }
     - then:
         - lambda: |-
+            id(sensor_failure).publish_state(false);
             id(sensor_fault).execute(0, "ok");
             if (id(leak_latched)) {
               id(leak_detected).publish_state(true);
@@ -333,6 +334,7 @@ button:
             id(qcal)[11] = id(qcal)[23] = -1;
             id(sensor_fault).execute(0, "ok");
             id(sensor_fault).execute(1, "ok");
+            id(sensor_failure).publish_state(false);
   - platform: template
     name: Restart sensors
     id: qmc_restart
@@ -853,9 +855,10 @@ script:
           static std::string why[2] = {"ok", "ok"};
           why[sensor] = reason;
           id(faulted)[sensor] = reason != "ok";
-          id(sensor_failure).publish_state(id(faulted)[0] || id(faulted)[1]);
           id(sensor_status).publish_state("A: " + why[0] + ", B: " + why[1]);
           if (id(faulted)[sensor]) {
+            // sensor_failure stays set until recalibration, like the other failures that set it
+            id(sensor_failure).publish_state(true);
             ESP_LOGW("sensors", "%c: %s", 'A' + sensor, reason.c_str());
           }
 
