@@ -30,7 +30,7 @@ uint32_t millis() { return now_ms; }
 long g_errors, g_quarter_rotations_total, g_quarter_rotations_flow;
 int g_samples[2], g_fresh[2], g_active_sensor = -1, g_preferred_sensor = 0;
 float g_cal[24], g_disarm_s, g_led_level;
-bool g_faulted[2];
+bool g_faulted[2], g_enabled[2] = {true, true};
 Bin g_sensor_failure, g_leak_warning, g_leak_detected;
 Txt g_leak_trigger, g_sensor_status;
 Rate g_sensor_sample_rate;
@@ -228,6 +228,14 @@ int main(int argc, char **argv) {
     w.run(2, [](double) { return 2.0; });
     reset(); w.run(120, [](double) { return 2.0; }); w.run(1, [](double) { return 0.0; });
     printf("deadrec=%d err=%ld active=%d", which, sign * g_quarter_rotations_total - 960, g_active_sensor);
+  } else if (test == "disabled") {
+    // which sensor is disabled (as boot does for sensor_x_enabled: false), then 120 s of flow (960 quarter rotations)
+    g_enabled[which] = false;
+    g_sensor_fault.execute(which, "disabled");
+    int cycles = restarts[0];
+    reset(); w.run(120, [](double) { return 2.0; }); w.run(1, [](double) { return 0.0; });
+    printf("disabled=%d err=%ld active=%d failure=%d cycles=%d", which, sign * g_quarter_rotations_total - 960,
+           g_active_sensor, g_sensor_failure.state, restarts[0] - cycles);
   } else if (test == "fault") {
     // inject the fault, then 300 s of flow at 2 cycles/s (2400 quarter rotations)
     double fr = 2;
@@ -251,7 +259,7 @@ int main(int argc, char **argv) {
     }
     printf("err_at_flag=%ld err=%ld active=%d", at_flag, err, g_active_sensor);
   }
-  bool healthy = test != "fault" && test != "deadrec";
+  bool healthy = test != "fault" && test != "deadrec" && test != "disabled";
   if (healthy) {
     for (int s = 0; s < 2; s++) if (flags[s].t >= 0) printf(" FALSEFLAG%c=%s@%.0f", 'A' + s, flags[s].why.c_str(), flags[s].t);
   }

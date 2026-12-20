@@ -21,6 +21,7 @@ ESPHome entities and globals it touches and drives it.
 | `drift` | field offset drifts by 0.5-4x the amplitude while flowing |
 | `stilldrift` | offset jumps 0.5x the amplitude while stopped |
 | `recal` | rotation direction is the same after a recalibration |
+| `disabled` (run2.sh) | a sensor disabled with `sensor_x_enabled`, then 120 s of flow |
 | `burst` | whether burstmon alarms during ramps to high rates |
 
 Each run first calibrates from cold (15 s still, then 1 cycle/s of flow), and prints `CAL_FAIL` if calibration doesn't
@@ -42,7 +43,7 @@ after calibration, with 300 s of flow at 2 cycles/s: `stuck` (frozen readings), 
 (15% amplitude from the start). Finally, `deadrec` silences A, B or both (`which` 0, 1 or 2) for 60 s of flow, then
 checks counting and status over 120 s after they recover. Single runs: `./sim2 <test> <seed> <orientation> [fault]
 [0|1|2]`, with `V=1` for warnings. `results/dual-sensor/` holds the output for the `dual-sensor` branch at
-1e00fa8.
+c360f58.
 
 The model is idealised: no iron distortion, rotor wobble or true multipole geometry, no I2C faults, and the noise and
 amplitude figures are assumptions rather than measurements of a real meter.

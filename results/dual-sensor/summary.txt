@@ -25,3 +25,5 @@ weak      B  30    22     0    8  {'weak signal': 22}              572.9/872.2  
 deadrec A: count error {'0': 30} active {'1': 30} status {'A: ok, B: ok': 30} reboots 0
 deadrec B: count error {'0': 30} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
 deadrec both: count error {'0': 30} active {'0': 30} status {'A: ok, B: ok': 30} reboots 0
+disabled A: count error {'0': 30} active {'1': 30} failure {'0': 30} power cycles {'0': 30} status {'A: disabled, B: ok': 30}
+disabled B: count error {'0': 30} active {'0': 30} failure {'0': 30} power cycles {'0': 30} status {'A: ok, B: disabled': 30}

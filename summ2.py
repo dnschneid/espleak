@@ -52,3 +52,12 @@ for which, ls in sorted(dr.items()):
           'active', dict(collections.Counter(re.search(r'active=(-?\d+)', l).group(1) for l in ls)),
           'status', dict(collections.Counter(re.search(r'status="([^"]*)"', l).group(1) for l in ls)),
           'reboots', sum('reboots=0' not in l for l in ls))
+
+dis = collections.defaultdict(list)
+for l in open(f'{d}/disabled.txt'):
+    dis[int(re.search(r'disabled=(\d)', l).group(1))].append(l)
+for which in sorted(dis):
+    ls = dis[which]
+    field = lambda k: dict(collections.Counter(re.search(k + r'=(-?\d+)', l).group(1) for l in ls))
+    print(f'disabled {"AB"[which]}: count error', field('err'), 'active', field('active'), 'failure', field('failure'),
+          'power cycles', field('cycles'), 'status', dict(collections.Counter(re.search(r'status="([^"]*)"', l).group(1) for l in ls)))
