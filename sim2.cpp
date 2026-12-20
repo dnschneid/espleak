@@ -40,7 +40,7 @@ void sensor_fault(int sensor, std::string reason);
 // fault log: first non-ok flag per sensor
 struct Flag { double t = -1; std::string why; } flags[2];
 struct { void execute(int s, std::string r) {
-  if (r != "ok" && r.rfind("calibrating", 0) != 0 && flags[s].t < 0) { flags[s].t = now_ms / 1000.0; flags[s].why = r; }
+  if (r != "ok" && r != "sampling noise" && r != "calibrating" && flags[s].t < 0) { flags[s].t = now_ms / 1000.0; flags[s].why = r; }
   sensor_fault(s, r);
 } } g_sensor_fault;
 int restarts[2];
