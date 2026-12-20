@@ -24,7 +24,6 @@ substitutions:
   volume_per_quarter_rotation: '0.5/198.34'
   sensor_update_interval_ms: '5'
   i2c_bus_frequency: '150khz'
-  reverse_flow: 'false'
   flow_interval_s: '1'
 
   # Cosmetic configuration
