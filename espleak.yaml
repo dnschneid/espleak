@@ -123,6 +123,7 @@ esphome:
         - lambda: |-
             if (id(leak_latched)) {
               id(leak_detected).publish_state(true);
+              id(leak_warning).publish_state(true);
               id(leak_trigger).publish_state("latched before reboot");
             } else {
               id(leak_clear).press();
@@ -216,6 +217,7 @@ binary_sensor:
     id: leak_detected
     name: Leak detected
     device_class: problem
+    trigger_on_initial_state: true  # so that a leak restored at boot drives the output too
     on_press:
       then:
         - output.turn_on: leak_out

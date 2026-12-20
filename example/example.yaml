@@ -69,7 +69,7 @@ esp32:
 # Enable Home Assistant API
 api:
   encryption:
-    key: !secret api
+    key: !secret api_key  # generate with: openssl rand -base64 32
 
 ota:
   - platform: esphome
