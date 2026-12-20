@@ -173,6 +173,10 @@ globals:
     type: int
     restore_value: no
     initial_value: '-1'
+  - id: poll_rate  # polls per second that returned data, for the sensor in use (fresh samples are fewer)
+    type: float
+    restore_value: no
+    initial_value: '0'
   - id: enabled
     type: bool[2]
     restore_value: no
@@ -549,7 +553,10 @@ sensor:
         App.safe_reboot();
       }
       max_sample_rate = max(max_sample_rate, rate);
-      id(sensor_sample_rate).publish_state(rate);
+      id(poll_rate) = rate;
+      // Report the rate of fresh samples, which is what the decoding gets
+      int fresh_from = id(active_sensor) >= 0 ? id(active_sensor) : fresh_count[0] < fresh_count[1];
+      id(sensor_sample_rate).publish_state(fresh_count[fresh_from] / (${flow_interval_s}));
       // Disarm
       bool armed = id(disarm_s) <= 0;
       if (!armed) {
@@ -833,7 +840,7 @@ script:
           bool active = sensor == id(active_sensor);
           // burstmon watches for inversions on consecutive samples, while sampling at full rate
           bool watch = gap < 2*${sample_period_ms}
-                       && id(sensor_sample_rate).state > sample_rate_thresh && id(disarm_s) <= 0;
+                       && id(poll_rate) > sample_rate_thresh && id(disarm_s) <= 0;
           int steps = 0;
           for (int ch = 0; ch < 2; ch++) {
             bool inverted = st.q[ch] ? iq[ch] < -hysteresis : iq[ch] > hysteresis;
