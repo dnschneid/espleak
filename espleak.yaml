@@ -23,7 +23,8 @@ substitutions:
   led:       GPIO2   # status LED, active-high output
   button:    GPIO34  # on-device clear/reset button, active-low input
   volume_per_quarter_rotation: '0.25/198.334'  # From https://www.instrumart.com/assets/badger-er10_manual.pdf
-  sensor_update_interval_ms: '5'  # 5 (200Hz), unless I2C can't keep up. Increasing reduces maximum flow rate
+  sensor_update_interval_ms: '5'  # The sensors convert at 200Hz (every 5ms). Polling a little faster (e.g. 4) misses
+                                  # fewer conversions. Increasing beyond 5 reduces maximum flow rate
   i2c_bus_frequency: '150khz'  # Recommended at least 100khz to maintain 200Hz sampling consistently
   flow_interval_s: '1'  # Increasing this allows for reporting tinier flows, but averages out short spikes
 
@@ -33,7 +34,8 @@ substitutions:
 
   # Functional/informative; DO NOT EDIT
   flow_epsilon: '${volume_per_quarter_rotation}*60/(${flow_interval_s})'  # The minimum reportable flow rate
-  flow_max: '${volume_per_quarter_rotation}*120000/(${sensor_update_interval_ms})'  # The maximum reportable flow rate
+  sample_period_ms: 'max<float>(${sensor_update_interval_ms}, 5)'  # Time between new samples
+  flow_max: '${volume_per_quarter_rotation}*120000/(${sample_period_ms})'  # The maximum reportable flow rate
 
   # flowmon: performs leak detection by monitoring flow rate over time
   # multiple monitors allow for faster response to higher flow rates
@@ -830,7 +832,7 @@ script:
           id(active_sensor) = ok[first] ? first : ok[!first] ? !first : -1;
           bool active = sensor == id(active_sensor);
           // burstmon watches for inversions on consecutive samples, while sampling at full rate
-          bool watch = gap < 2*${sensor_update_interval_ms}
+          bool watch = gap < 2*${sample_period_ms}
                        && id(sensor_sample_rate).state > sample_rate_thresh && id(disarm_s) <= 0;
           int steps = 0;
           for (int ch = 0; ch < 2; ch++) {
@@ -870,7 +872,7 @@ script:
           }
 
           // Cross-check the sensors, while the flow is slow enough for both to count every step
-          bool fast = steps && sample_time - st.last_step < 3*${sensor_update_interval_ms};
+          bool fast = steps && sample_time - st.last_step < 3*${sample_period_ms};
           if (steps) {
             st.last_step = sample_time;
           }
