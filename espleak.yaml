@@ -101,6 +101,10 @@ substitutions:
   # Healthy sensors stay within a step or two of each other; if they drift apart by more than this many quarter
   # rotations, the sensor whose samples fit its calibration worse is flagged, and the other one carries on alone.
   sensor_diverge_thresh: '8'
+  # Set either of these to false to stop using a sensor (e.g., while it's being repaired); the other carries on alone.
+  # A disabled sensor isn't polled after boot, power-cycled back, or flagged.
+  sensor_a_enabled: 'true'
+  sensor_b_enabled: 'true'
 
 
 # NOTE: if your config also uses on_boot, it must be in list form, or it will replace these.
@@ -117,7 +121,9 @@ esphome:
     - then:
         - lambda: |-
             id(sensor_failure).publish_state(false);
-            id(sensor_fault).execute(0, "ok");
+            for (int i = 0; i < 2; i++) {
+              id(sensor_fault).execute(i, id(enabled)[i] ? "ok" : "disabled");
+            }
             if (id(leak_latched)) {
               id(leak_detected).publish_state(true);
               id(leak_warning).publish_state(true);
@@ -165,6 +171,10 @@ globals:
     type: int
     restore_value: no
     initial_value: '-1'
+  - id: enabled
+    type: bool[2]
+    restore_value: no
+    initial_value: '{${sensor_a_enabled}, ${sensor_b_enabled}}'
   - id: preferred_sensor  # the sensor whose reads succeed more reliably, used for the counts while it's healthy
     type: int
     restore_value: no
@@ -320,8 +330,9 @@ button:
       then:
         - lambda: |-
             id(cal)[11] = id(cal)[23] = -1;
-            id(sensor_fault).execute(0, "ok");
-            id(sensor_fault).execute(1, "ok");
+            for (int i = 0; i < 2; i++) {
+              id(sensor_fault).execute(i, id(enabled)[i] ? "ok" : "disabled");
+            }
             id(sensor_failure).publish_state(false);
   - platform: template
     name: Restart sensors
@@ -506,6 +517,9 @@ sensor:
       // flagged too, reboot as a last resort (at most every 10 minutes).
       bool cycle = false;
       for (int i = 0; i < 2; i++) {
+        if (!id(enabled)[i]) {
+          continue;
+        }
         if (fresh_count[i]) {
           if (dead[i] * (${flow_interval_s}) >= 30) {
             id(sensor_fault).execute(i, "ok");
@@ -638,6 +652,9 @@ script:
           static int diff = 0;  // A's steps minus B's, while both sensors are healthy
           static const float sample_rate_thresh = 1000/(${sensor_update_interval_ms})*${sample_rate_safety_factor};
           auto &st = state[sensor];
+          if (!id(enabled)[sensor]) {
+            return;
+          }
           const float s[3] = {x, y, z};
           id(samples)[sensor] += 1;
           // A repeated sample is stale (a sensor that resets to standby repeats its last one forever), so it's ignored,
@@ -876,7 +893,7 @@ script:
           why[sensor] = reason;
           id(faulted)[sensor] = reason != "ok";
           id(sensor_status).publish_state("A: " + why[0] + ", B: " + why[1]);
-          if (id(faulted)[sensor]) {
+          if (id(faulted)[sensor] && reason != "disabled") {
             // sensor_failure stays set until recalibration, like the other failures that set it
             id(sensor_failure).publish_state(true);
             ESP_LOGW("sensors", "%c: %s", 'A' + sensor, reason.c_str());
@@ -910,7 +927,11 @@ script:
           }
       - delay: 10ms
       - lambda: |-
-          for (auto qmc : {id(qmc_a), id(qmc_b)}) {
+          for (int i = 0; i < 2; i++) {
+            auto qmc = i ? id(qmc_b) : id(qmc_a);
+            if (!id(enabled)[i]) {
+              continue;
+            }
             if (qmc->is_failed()) {
               qmc->reset_to_construction_state();
               qmc->call();
