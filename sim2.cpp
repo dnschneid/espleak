@@ -32,7 +32,7 @@ uint32_t millis() { return now_ms; }
 
 long g_errors, g_quarter_rotations_total, g_quarter_rotations_flow;
 int g_samples[2], g_fresh[2], g_active_sensor = -1, g_preferred_sensor = 0;
-float g_cal[24], g_disarm_s, g_led_level;
+float g_cal[24], g_disarm_s, g_led_level, g_poll_rate;
 bool g_faulted[2], g_enabled[2] = {true, true};
 Bin g_sensor_failure, g_leak_warning, g_leak_detected;
 Txt g_leak_trigger, g_sensor_status;
