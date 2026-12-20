@@ -463,9 +463,9 @@ sensor:
           float thresh = cfg[i*2];
           float dur_s = cfg[i*2+1];
           bool update_text = false;
-          bool over = thresh >= 0 && flow > thresh || thresh <= 0 && flow < thresh;
+          bool over = (thresh >= 0 && flow > thresh) || (thresh <= 0 && flow < thresh);
           quiet_s[i] = over ? 0 : quiet_s[i] + ${flow_interval_s};
-          if (over || !thresh && quiet_s[i] <= ${flowmon_gap_s}) {
+          if (over || (!thresh && quiet_s[i] <= ${flowmon_gap_s})) {
             // avoid the case where poor sample rates alias normal flows to look negative
             if (thresh >= 0 || rate >= max_sample_rate * sample_rate_safety_factor) {
               t[i] -= ${flow_interval_s};
@@ -482,8 +482,8 @@ sensor:
           } else {
             // warn based on flow threshold for short-trigger monitors
             if (dur_s < warn_s && (
-                 thresh >= 0 && flow > thresh * warn_thresh_factor ||
-                 thresh <= 0 && flow < thresh * warn_thresh_factor)) {
+                 (thresh >= 0 && flow > thresh * warn_thresh_factor) ||
+                 (thresh <= 0 && flow < thresh * warn_thresh_factor))) {
               warn_clear_s = max(warn_clear_s, warn_s);
               id(leak_warning).publish_state(true);
               update_text = true;
