@@ -680,7 +680,7 @@ script:
               hysteresis = 0;
               st.hyst_sampling = 2000;
               st.cal_points = 0;
-              id(sensor_fault).execute(sensor, "calibrating");
+              id(sensor_fault).execute(sensor, "sampling noise");
             }
             if (st.hyst_sampling) {
               st.hyst_sampling--;
@@ -698,6 +698,7 @@ script:
                 id(sensor_fault).execute(sensor, "noisy");
               } else if (!st.hyst_sampling) {
                 ESP_LOGD("sensors", "%c: hysteresis set to %g", 'A' + sensor, st.hyst);
+                id(sensor_fault).execute(sensor, "calibrating");
               }
               return;
             }
@@ -889,11 +890,11 @@ script:
       reason: string
     then:
       - lambda: |-
-          // Flag a sensor ("ok" clears it); a flagged sensor isn't used until it recalibrates. "calibrating" is shown
-          // without flagging the sensor.
+          // Flag a sensor ("ok" clears it); a flagged sensor isn't used until it recalibrates. The calibration stages
+          // ("sampling noise", then "calibrating") are shown without flagging the sensor.
           static std::string why[2] = {"ok", "ok"};
           why[sensor] = reason;
-          id(faulted)[sensor] = reason != "ok" && reason != "calibrating";
+          id(faulted)[sensor] = reason != "ok" && reason != "sampling noise" && reason != "calibrating";
           id(sensor_status).publish_state("A: " + why[0] + ", B: " + why[1]);
           if (id(faulted)[sensor] && reason != "disabled") {
             // sensor_failure stays set until recalibration, like the other failures that set it
