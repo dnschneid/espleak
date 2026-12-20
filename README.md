@@ -49,12 +49,13 @@ There are some useful services too:
 
 Finally, there are a few hidden entities that can be enabled as needed:
  * The on-board button status
- * A button to reinitialize the sensors (normally this is done automatically upon sensor error)
+ * A button to power-cycle the sensors (normally this is done automatically upon sensor error)
  * A number input to simulate additional flow, for testing thresholds
 
 espleak will self-calibrate when first installed, and whenever the recalibrate button is pressed. Ensure no water is
 flowing when calibration is triggered. After a minute you can run a small stream of water on a sink or flush a toilet
-to complete calibration (or don't; calibration will advance whenever water next flows). Flow isn't counted until
+to complete calibration (or don't; calibration will advance whenever water next flows). The direction the water flows
+while calibrating is taken as forward. Flow isn't counted until
 calibration completes. If a sensor doesn't complete calibration, or is flagged with a weak signal, move it closer to
 the magnet and recalibrate.
 
@@ -79,8 +80,7 @@ quarter rotations, the sensor whose samples fit its calibration worse is flagged
 calibration, or stops producing new samples for 30 seconds (a sensor that only repeats its last sample counts as
 stopped, and is restarted). A flagged sensor is ignored until the sensors are recalibrated or the ESP32 restarts (or,
 for one that stopped, until it produces samples again). The sensor failure indicator stays set until recalibration or a
-restart, and the sensor status shows each sensor's current state. If B sees the rotation
-reversed relative to A, espleak notices the first time water flows and compensates. The comparison assumes the field at
+restart, and the sensor status shows each sensor's current state. The comparison assumes the field at
 both sensors cycles once per rotation of the magnet, as it does for the usual two-pole magnet.
 
 On the ESP32, the flows are also compared against a set of thresholds. Exceeding the thresholds will advance a counter,
@@ -93,9 +93,10 @@ abnormal sensor data and will trigger the same mitigation mechanism.
 
 See the yaml comments for more details on configuring the monitors.
 
-To help with resiliency, the ESP32 reinitializes a sensor if it stops responding. If that doesn't recover it within 30
-seconds, it's flagged and espleak carries on with the other one. If the other one is flagged too, the ESP32 reboots (at
-most every 10 minutes), power cycling the sensors on the way up. A detected leak stays latched across reboots and power
+To help with resiliency, the ESP32 power cycles the sensors if one stops responding (holding its I2C bus low while the
+sensors are off, so they can't be back-powered through the pull-ups), and keeps trying every few seconds. If that
+doesn't recover it within 30 seconds, it's flagged and espleak carries on with the other one. If the other one is
+flagged too, the ESP32 reboots as a last resort (at most every 10 minutes). A detected leak stays latched across reboots and power
 loss.
 
 Leaks too slow to move the meter every `flow_interval_s` are still caught by monitors with a zero threshold, as long as
@@ -108,6 +109,8 @@ the meter moves at least every `flowmon_gap_s`.
 * ESPHome 2026.1.0 removed API passwords. The example now uses API encryption with an `api_key` secret: generate one
   with `openssl rand -base64 32`, and re-add the device in Home Assistant with that key.
 * If your config has its own `on_boot`, it must be in list form, or it will replace espleak's.
+* The sensors recalibrate after upgrading to this version, and flow isn't counted until they finish, so disarm or keep
+  an eye on things until then. The flow direction is now learned while calibrating, so `reverse_flow` is gone.
 
 
 ## How do I test it?

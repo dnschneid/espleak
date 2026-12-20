@@ -25,7 +25,6 @@ substitutions:
   volume_per_quarter_rotation: '0.25/198.334'  # From https://www.instrumart.com/assets/badger-er10_manual.pdf
   sensor_update_interval_ms: '5'  # 5 (200Hz), unless I2C can't keep up. Increasing reduces maximum flow rate
   i2c_bus_frequency: '150khz'  # Recommended at least 100khz to maintain 200Hz sampling consistently
-  reverse_flow: 'false'  # Flip this if normal flow reads negative
   flow_interval_s: '1'  # Increasing this allows for reporting tinier flows, but averages out short spikes
 
   # Cosmetic configuration
@@ -107,25 +106,14 @@ substitutions:
 # NOTE: if your config also uses on_boot, it must be in list form, or it will replace these.
 esphome:
   min_version: "2026.5.0"
+  includes:  # for power_cycle
+    - <hal/i2c_periph.h>
+    - <esp_rom_gpio.h>
   on_boot:
-    # Before the I2C buses are set up (priority 1000), power-cycle the sensors. The buses are held low while the
-    # sensors are off so that they can't be back-powered through the pull-ups.
-    - priority: 1001
+    # Once everything is set up, power-cycle the sensors to start them from a clean state
+    - priority: -100
       then:
-        - lambda: |-
-            const char *pins[] = {"${qmc_off}", "${i2c_a_scl}", "${i2c_a_sda}", "${i2c_b_scl}", "${i2c_b_sda}"};
-            gpio_num_t num[5];
-            for (int i = 0; i < 5; i++) {
-              num[i] = (gpio_num_t) atoi(pins[i] + strcspn(pins[i], "0123456789"));
-              gpio_reset_pin(num[i]);
-              gpio_set_direction(num[i], GPIO_MODE_OUTPUT);
-              gpio_set_level(num[i], i == 0);
-            }
-            delay(25);
-            gpio_set_level(num[0], 0);
-            for (int i = 1; i < 5; i++) {
-              gpio_set_direction(num[i], GPIO_MODE_INPUT);
-            }
+        - script.execute: power_cycle
     - then:
         - lambda: |-
             id(sensor_failure).publish_state(false);
@@ -165,7 +153,7 @@ globals:
     initial_value: '0'
   # Per sensor: center[3], I axis[3], Q axis[3], I/Q amplitudes[2], and hysteresis (zero while calibrating, negative to
   # restart calibration)
-  - id: qcal
+  - id: cal
     type: float[24]
     restore_value: yes
     initial_value: '{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}'
@@ -177,10 +165,6 @@ globals:
     type: int
     restore_value: no
     initial_value: '-1'
-  - id: b_reversed  # sensor B sees the rotation reversed relative to sensor A (learned automatically)
-    type: bool
-    restore_value: yes
-    initial_value: 'false'
   - id: led_level
     type: float
     restore_value: no
@@ -331,7 +315,7 @@ button:
     on_press:
       then:
         - lambda: |-
-            id(qcal)[11] = id(qcal)[23] = -1;
+            id(cal)[11] = id(cal)[23] = -1;
             id(sensor_fault).execute(0, "ok");
             id(sensor_fault).execute(1, "ok");
             id(sensor_failure).publish_state(false);
@@ -342,9 +326,7 @@ button:
     disabled_by_default: true
     on_press:
       then:
-        - lambda: |-
-            id(restart_sensor).execute(0);
-            id(restart_sensor).execute(1);
+        - script.execute: power_cycle
 
 i2c:
   - id: i2c_a
@@ -504,9 +486,10 @@ sensor:
         started = true;
         return NAN;
       }
-      // Reinitialize a sensor that stops sampling, and stop polling it in between so that it can't slow down the other
-      // one. If it doesn't recover, flag it (until it does) and carry on with the other one. If the other one is flagged
-      // too, power-cycle them via a reboot (at most every 10 minutes).
+      // Power-cycle the sensors when one stops sampling, and stop polling it in between so that it can't slow down the
+      // other one. If it doesn't recover, flag it (until it does) and carry on with the other one. If the other one is
+      // flagged too, reboot as a last resort (at most every 10 minutes).
+      bool cycle = false;
       for (int i = 0; i < 2; i++) {
         if (fresh_count[i]) {
           if (dead[i] * (${flow_interval_s}) >= 30) {
@@ -517,13 +500,16 @@ sensor:
         }
         if (dead[i]++ % 5 == 0) {
           id(errors) += 1;
-          id(restart_sensor).execute(i);
+          cycle = true;
         } else {
           (i ? id(qmc_b) : id(qmc_a))->stop_poller();
         }
         if (dead[i] * (${flow_interval_s}) >= 30 && !id(faulted)[i]) {
           id(sensor_fault).execute(i, "no samples");
         }
+      }
+      if (cycle) {
+        id(power_cycle).execute();
       }
       if (id(faulted)[0] && id(faulted)[1] && max(dead[0], dead[1]) * (${flow_interval_s}) >= 30 && millis() > 600000) {
         ESP_LOGW("sensors", "no working sensor; rebooting");
@@ -629,10 +615,10 @@ script:
             bool q[2];
             float ext[4], err, prev[3];
             int last_seen, last_step, hyst_sampling, cal_points = -1;
-            float hyst, lo[3], hi[3], last[3], sum[3], sum2[3][3];
+            float hyst, lo[3], hi[3], start[3], last[3], sum[3], sum2[3][3], sweep[3];
           } state[2];
           static int run[3] = {0,0,0};
-          static int diff = 0, agree = 0;  // A's steps minus B's, and their sum, while both sensors are healthy
+          static int diff = 0;  // A's steps minus B's, while both sensors are healthy
           static const float sample_rate_thresh = 1000/(${sensor_update_interval_ms})*${sample_rate_safety_factor};
           auto &st = state[sensor];
           const float s[3] = {x, y, z};
@@ -646,15 +632,15 @@ script:
           id(fresh)[sensor] += 1;
           int sample_time = millis(), gap = sample_time - st.last_seen;
           st.last_seen = sample_time;
-          float *c = &id(qcal)[12*sensor], *u = c + 3, *v = c + 6, *amp = c + 9;
+          float *c = &id(cal)[12*sensor], *u = c + 3, *v = c + 6, *amp = c + 9;
           float& hysteresis = c[11];
 
           if (hysteresis <= 0) {
             // Calibration, step 1: with no water flowing, set the hysteresis from the sensor noise
             if (st.cal_points < 0 || hysteresis < 0) {
               for (int i = 0; i < 3; i++) {
-                st.lo[i] = st.hi[i] = st.last[i] = s[i];
-                st.sum[i] = st.sum2[i][0] = st.sum2[i][1] = st.sum2[i][2] = 0;
+                st.lo[i] = st.hi[i] = st.start[i] = st.last[i] = s[i];
+                st.sum[i] = st.sweep[i] = st.sum2[i][0] = st.sum2[i][1] = st.sum2[i][2] = 0;
               }
               st.hyst = 0.01;  // about one LSB
               hysteresis = 0;
@@ -687,6 +673,15 @@ script:
             }
             if (d2 < 4*st.hyst*st.hyst) {
               return;
+            }
+            // Also accumulate the area swept around the ellipse (relative to the first sample), to learn the direction
+            float a[3], b[3];
+            for (int i = 0; i < 3; i++) {
+              a[i] = st.last[i] - st.start[i];
+              b[i] = s[i] - st.start[i];
+            }
+            for (int i = 0; i < 3; i++) {
+              st.sweep[i] += a[(i+1)%3] * b[(i+2)%3] - a[(i+2)%3] * b[(i+1)%3];
             }
             for (int i = 0; i < 3; i++) {
               st.last[i] = s[i];
@@ -734,12 +729,26 @@ script:
               // A sinusoid with amplitude A has variance A^2/2
               amp[a] = sqrt(2*eig[a]);
             }
-            // The rotation direction depends on the sign of the ellipse's normal (u x v). Fix it to point toward
-            // positive x+y+z so that reverse_flow stays valid across recalibrations.
-            if (u[1]*v[2] - u[2]*v[1] + u[2]*v[0] - u[0]*v[2] + u[0]*v[1] - u[1]*v[0] < 0) {
+            // Water flowed forward while calibrating, so orient the axes such that the direction the field swept around
+            // the ellipse counts as forward
+            float sweep = 0;
+            for (int i = 0; i < 3; i++) {
+              sweep += st.sweep[i] * (u[(i+1)%3]*v[(i+2)%3] - u[(i+2)%3]*v[(i+1)%3]);
+            }
+            if (sweep > 0) {
               for (int i = 0; i < 3; i++) {
                 v[i] = -v[i];
               }
+            }
+            // Without a net sweep of at least a full turn, the direction is unclear: sample the flow again
+            if (fabs(sweep) < 2*M_PI*amp[0]*amp[1]) {
+              ESP_LOGW("sensors", "%c: no net flow while calibrating; sampling again", 'A' + sensor);
+              for (int i = 0; i < 3; i++) {
+                st.start[i] = st.last[i] = s[i];
+                st.sum[i] = st.sweep[i] = st.sum2[i][0] = st.sum2[i][1] = st.sum2[i][2] = 0;
+              }
+              st.cal_points = 0;
+              return;
             }
             st.cal_points = -1;
             // Both axes must reliably swing past the hysteresis, despite the noise (the hysteresis is the noise's
@@ -778,7 +787,7 @@ script:
           // over right away, before it gets flagged.
           bool ok[2];
           for (int i = 0; i < 2; i++) {
-            ok[i] = id(qcal)[12*i+11] > 0 && !id(faulted)[i]
+            ok[i] = id(cal)[12*i+11] > 0 && !id(faulted)[i]
                     && sample_time - state[i].last_seen < 20*${sensor_update_interval_ms};
           }
           id(active_sensor) = ok[0] ? 0 : ok[1] ? 1 : -1;
@@ -792,7 +801,7 @@ script:
             if (inverted) {
               st.q[ch] = !st.q[ch];
               // Gray code: the direction of the step follows from the new state and which channel changed
-              int mod = st.q[0] ^ st.q[1] ^ ch ^ ${reverse_flow} ^ (sensor && id(b_reversed)) ? -1 : 1;
+              int mod = st.q[0] ^ st.q[1] ^ ch ? -1 : 1;
               steps += mod;
             }
             if (!active) {
@@ -829,20 +838,13 @@ script:
             st.last_step = sample_time;
           }
           if (!ok[0] || !ok[1] || fast) {
-            diff = agree = 0;
+            diff = 0;
             return;
           }
           diff += sensor ? -steps : steps;
-          agree += steps;
           if (abs(diff) > ${sensor_diverge_thresh}) {
-            if (2*abs(agree) < abs(diff)) {
-              // they count equal but opposite steps: the sensors are mounted such that B sees the rotation reversed
-              id(b_reversed) = !id(b_reversed);
-              ESP_LOGI("sensors", "B sees the rotation reversed relative to A; compensating");
-            } else {
-              id(sensor_fault).execute(state[0].err > state[1].err ? 0 : 1, "diverged");
-            }
-            diff = agree = 0;
+            id(sensor_fault).execute(state[0].err > state[1].err ? 0 : 1, "diverged");
+            diff = 0;
           }
 
   - id: sensor_fault
@@ -862,16 +864,39 @@ script:
             ESP_LOGW("sensors", "%c: %s", 'A' + sensor, reason.c_str());
           }
 
-  - id: restart_sensor
-    parameters:
-      sensor: int
+  - id: power_cycle
     then:
-      # Reinitialize a sensor. If that doesn't work, the flow monitor eventually gives up on it.
+      # Power-cycle both sensors and set them up again. While they're off, their buses are held low so that they can't
+      # be back-powered through the pull-ups.
       - lambda: |-
-          auto qmc = sensor ? id(qmc_b) : id(qmc_a);
-          if (qmc->is_failed()) {
-            qmc->reset_to_construction_state();
-            qmc->call();
-          } else {
-            qmc->call_setup();
+          id(qmc_a)->stop_poller();
+          id(qmc_b)->stop_poller();
+          for (auto pin : {"${i2c_a_scl}", "${i2c_a_sda}", "${i2c_b_scl}", "${i2c_b_sda}"}) {
+            gpio_num_t num = (gpio_num_t) atoi(pin + strcspn(pin, "0123456789"));
+            gpio_set_level(num, 0);
+            gpio_set_direction(num, GPIO_MODE_INPUT_OUTPUT_OD);  // takes the pin from the I2C controller
+          }
+      - output.turn_on: qmc_off
+      - delay: 25ms
+      - output.turn_off: qmc_off
+      - lambda: |-
+          // Hand the pins back to the I2C controllers
+          struct { const char *pin; i2c::IDFI2CBus *bus; bool sda; } pins[] = {
+            {"${i2c_a_scl}", id(i2c_a), false}, {"${i2c_a_sda}", id(i2c_a), true},
+            {"${i2c_b_scl}", id(i2c_b), false}, {"${i2c_b_sda}", id(i2c_b), true}};
+          for (auto &p : pins) {
+            gpio_num_t num = (gpio_num_t) atoi(p.pin + strcspn(p.pin, "0123456789"));
+            auto &sig = i2c_periph_signal[p.bus->get_port()];
+            gpio_set_level(num, 1);
+            esp_rom_gpio_connect_out_signal(num, p.sda ? sig.sda_out_sig : sig.scl_out_sig, false, false);
+          }
+      - delay: 10ms
+      - lambda: |-
+          for (auto qmc : {id(qmc_a), id(qmc_b)}) {
+            if (qmc->is_failed()) {
+              qmc->reset_to_construction_state();
+              qmc->call();
+            } else {
+              qmc->call_setup();
+            }
           }
