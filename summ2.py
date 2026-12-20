@@ -24,7 +24,6 @@ for t, ls in sorted(by.items()):
     if t == 'drift': print(t, dict(collections.Counter(x for l in ls for x in re.findall(r'(k[\d.]+:err=-?\d+)', l))))
     if t == 'recal': print(t, 'sign mismatches', sum(('sign=+1' in l) != ('sign2=+1' in l) for l in ls))
     if t == 'burst': print(t, dict(sorted(collections.Counter(x for l in ls for x in re.findall(r'(\d+):ALARM', l)).items(), key=lambda kv: int(kv[0]))), 'alarms of', len(ls))
-print('B reversed (learned):', dict(collections.Counter(re.search(r'brev=\d(\d)', l).group(1) for l in healthy)))
 print()
 rows = collections.defaultdict(list)
 for l in open(f'{d}/faults.txt'):

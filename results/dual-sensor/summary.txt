@@ -7,11 +7,10 @@ leak first step median 14.0 s; 1h error {'1': 28, '0': 2}
 osc max |net| 0
 recal sign mismatches 0
 still worst net 1
-B reversed (learned): {'0': 80, '1': 160}
 
 fault     on  n  right wrong none  reasons                          flag time s (med/max)  count error (med/worst)  active at end
-collapse  A  30    30     0    0  {'diverged': 30}                 1.1/1.3                -9.0/-12                 {1: 30}
-collapse  B  30    30     0    0  {'diverged': 30}                 1.0/1.5                0.0/1                    {0: 30}
+collapse  A  30    30     0    0  {'diverged': 30}                 1.1/1.5                -9.0/-12                 {1: 30}
+collapse  B  30    30     0    0  {'diverged': 30}                 1.1/1.5                0.0/1                    {0: 30}
 dead      A  30    30     0    0  {'no samples': 30}               30.0/30.0              -0.5/-1                  {1: 30}
 dead      B  30    30     0    0  {'no samples': 30}               30.0/30.0              0.0/1                    {0: 30}
 drop      A  30     0     0   30  {}                               -                      0.0/1                    {0: 30}

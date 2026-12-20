@@ -29,8 +29,8 @@ uint32_t millis() { return now_ms; }
 
 long g_errors, g_quarter_rotations_total, g_quarter_rotations_flow;
 int g_samples[2], g_fresh[2], g_active_sensor = -1;
-float g_qcal[24], g_disarm_s, g_led_level;
-bool g_faulted[2], g_b_reversed;
+float g_cal[24], g_disarm_s, g_led_level;
+bool g_faulted[2];
 Bin g_sensor_failure, g_leak_warning, g_leak_detected;
 Txt g_leak_trigger, g_sensor_status;
 Rate g_sensor_sample_rate;
@@ -46,7 +46,7 @@ struct { void execute(int s, std::string r) {
 int restarts[2];
 // espleak stops polling a dead sensor between restarts; a restart polls it again
 struct Qmc { bool polling = true; void stop_poller() { polling = false; } } qmc[2], *g_qmc_a = &qmc[0], *g_qmc_b = &qmc[1];
-struct { void execute(int s) { restarts[s]++; qmc[s].polling = true; } } g_restart_sensor;
+struct { void execute() { for (int s = 0; s < 2; s++) { restarts[s]++; qmc[s].polling = true; } } } g_power_cycle;
 #define id(x) g_##x
 
 void sensor_fault(int sensor, std::string reason) {
@@ -141,7 +141,7 @@ struct World {
   }
 };
 
-static bool calibrated(int s) { return g_qcal[12*s + 11] > 0; }
+static bool calibrated(int s) { return g_cal[12*s + 11] > 0; }
 
 int main(int argc, char **argv) {
   std::string test = argv[1];
@@ -166,7 +166,6 @@ int main(int argc, char **argv) {
   int sign = g_quarter_rotations_total > 0 ? 1 : -1;
   printf("%s seed=%d orient=%d cal=%d%d caltime=%.0fs sign=%+d ", test.c_str(), seed, orient, calibrated(0), calibrated(1),
          caltime, sign);
-  int brev0 = g_b_reversed;
   if (test == "rate") {
     for (double r = 5; r <= 80; r += (r < 40 ? 5 : 2)) {
       reset(); w.run(1000 / r, [r](double) { return r; }); w.run(1, [](double) { return 0.0; });
@@ -209,7 +208,7 @@ int main(int argc, char **argv) {
       printf("k%g:err=%ld ", k, sign * g_quarter_rotations_total - 4000);
     }
   } else if (test == "recal") {
-    g_qcal[11] = g_qcal[23] = -1; g_sensor_fault.execute(0, "ok"); g_sensor_fault.execute(1, "ok");
+    g_cal[11] = g_cal[23] = -1; g_sensor_fault.execute(0, "ok"); g_sensor_fault.execute(1, "ok");
     w.run(60, [](double) { return 0.0; });
     double s0 = w.t;
     while (!(calibrated(0) && calibrated(1)) && w.t - s0 < 600) w.run(1, [](double) { return 3.0; });
@@ -256,5 +255,5 @@ int main(int argc, char **argv) {
   if (healthy) {
     for (int s = 0; s < 2; s++) if (flags[s].t >= 0) printf(" FALSEFLAG%c=%s@%.0f", 'A' + s, flags[s].why.c_str(), flags[s].t);
   }
-  printf(" brev=%d%d status=\"%s\" reboots=%d errors=%ld\n", brev0, g_b_reversed, g_sensor_status.state.c_str(), App.reboots, g_errors);
+  printf(" status=\"%s\" reboots=%d errors=%ld\n", g_sensor_status.state.c_str(), App.reboots, g_errors);
 }

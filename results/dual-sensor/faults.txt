@@ -1,360 +1,360 @@
-fault seed=1 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@897.7s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=1 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@684.5s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=1 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@594.1s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@821.5s err_at_flag=1 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=2 cal=11 caltime=53s sign=-1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=1 orient=3 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@579.7s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=1 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@415.3s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=10 caltime=600s sign=-1 fault=weak on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-9 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=1 orient=4 cal=11 caltime=54s sign=-1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=1 orient=5 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@372.2s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@666.3s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-7 err=-7 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=collapse on=B flagB=diverged@1.4s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=2 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@606.9s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@797.2s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-12 err=-12 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=collapse on=B flagB=diverged@0.7s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=2 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@523.1s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@430.9s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=2 orient=2 cal=11 caltime=48s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=3 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@525.2s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-10 err=-10 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=2 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@385.4s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@576.8s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-9 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=2 orient=4 cal=11 caltime=48s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=5 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@338.0s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@569.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@795.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=collapse on=A flagA=diverged@0.7s err_at_flag=-6 err=-6 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=collapse on=B flagB=diverged@1.5s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@772.8s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@675.5s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@357.9s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-8 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=3 orient=2 cal=11 caltime=53s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=3 cal=01 caltime=600s sign=-1 fault=weak on=A err_at_flag=0 err=1 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@777.3s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@536.4s err_at_flag=-1 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@429.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-9 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=3 orient=4 cal=11 caltime=47s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=5 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@487.6s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@461.4s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@512.3s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@671.2s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-9 err=-9 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=4 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@486.0s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@625.9s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-8 err=-8 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=4 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@442.1s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@355.9s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=2 cal=11 caltime=45s sign=-1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=4 orient=3 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@432.4s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@714.9s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-10 err=-10 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=4 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@322.8s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@426.8s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-9 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=4 cal=11 caltime=45s sign=-1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=4 orient=5 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@311.7s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@456.2s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=5 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@872.2s err_at_flag=1 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=1 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@633.6s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 brev=00 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 brev=00 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: no samples" reboots=0 errors=60
-fault seed=5 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@373.5s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=drop on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=drop on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=noise10 on=B err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=2 cal=11 caltime=55s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=3 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@812.4s err_at_flag=0 err=1 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@597.4s err_at_flag=-1 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=10 caltime=600s sign=-1 fault=weak on=B flagB=weak signal@441.2s err_at_flag=0 err=1 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-10 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=noise10 on=A err_at_flag=0 err=1 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=60
-fault seed=5 orient=4 cal=11 caltime=49s sign=-1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=5 cal=01 caltime=600s sign=-1 fault=weak on=A flagA=weak signal@543.3s err_at_flag=0 err=0 active=1 brev=00 status="A: weak signal, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@488.9s err_at_flag=0 err=0 active=0 brev=00 status="A: ok, B: weak signal" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-9 err=-9 active=1 brev=11 status="A: diverged, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: diverged" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: ok" reboots=0 errors=0
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 brev=11 status="A: no samples, B: ok" reboots=0 errors=61
-fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 brev=11 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@897.7s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=1 orient=0 cal=11 caltime=64s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=1 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@684.5s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=1 orient=1 cal=11 caltime=63s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=1 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@594.1s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@821.5s err_at_flag=1 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-7 err=-7 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.3s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=2 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=1 orient=3 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@579.7s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=collapse on=A flagA=diverged@1.5s err_at_flag=-11 err=-11 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=1 orient=3 cal=11 caltime=63s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=1 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@415.3s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-12 err=-11 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=collapse on=B flagB=diverged@0.6s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=1 orient=4 cal=11 caltime=54s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=1 orient=5 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@372.2s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=1 orient=5 cal=11 caltime=55s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@666.3s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-7 err=-7 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=collapse on=B flagB=diverged@1.4s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=0 cal=11 caltime=57s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=2 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@606.9s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@797.2s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-12 err=-12 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=collapse on=B flagB=diverged@0.7s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=1 cal=11 caltime=55s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=2 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@523.1s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@430.9s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=collapse on=A flagA=diverged@0.9s err_at_flag=-6 err=-6 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=collapse on=B flagB=diverged@1.3s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=2 orient=2 cal=11 caltime=48s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=3 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@525.2s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@1.3s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=2 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=2 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@385.4s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@576.8s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-12 err=-11 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=collapse on=B flagB=diverged@0.7s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=2 orient=4 cal=11 caltime=48s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=5 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@338.0s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@569.0s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=2 orient=5 cal=11 caltime=48s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@795.0s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=collapse on=A flagA=diverged@0.7s err_at_flag=-6 err=-6 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=collapse on=B flagB=diverged@1.5s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=3 orient=0 cal=11 caltime=59s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@772.8s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@675.5s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.2s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=1 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@357.9s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=3 orient=2 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=3 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=1 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@777.3s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=3 orient=3 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@536.4s err_at_flag=-1 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@429.0s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-7 err=-6 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=3 orient=4 cal=11 caltime=47s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=5 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@487.6s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@461.4s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-7 err=-7 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=B flagB=diverged@1.3s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=3 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@512.3s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@671.2s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-9 err=-9 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=0 cal=11 caltime=53s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=4 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@486.0s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@625.9s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=collapse on=A flagA=diverged@0.8s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=1 cal=11 caltime=52s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=4 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@442.1s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@355.9s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=2 cal=11 caltime=45s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=4 orient=3 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@432.4s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@714.9s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=3 cal=11 caltime=52s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=4 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@322.8s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@426.8s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-12 err=-11 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=collapse on=B flagB=diverged@0.7s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=4 cal=11 caltime=45s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=4 orient=5 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@311.7s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@456.2s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=A flagA=diverged@1.3s err_at_flag=-11 err=-11 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=4 orient=5 cal=11 caltime=46s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=5 orient=0 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@872.2s err_at_flag=1 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=collapse on=B flagB=diverged@1.1s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=5 orient=0 cal=11 caltime=62s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=1 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=1 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@633.6s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-9 err=-9 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=collapse on=B flagB=diverged@1.0s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=5 orient=1 cal=11 caltime=58s sign=+1 fault=stuck on=B flagB=no samples@31.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=60
+fault seed=5 orient=2 cal=01 caltime=600s sign=+1 fault=weak on=A err_at_flag=0 err=0 active=1 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@373.5s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=collapse on=B flagB=diverged@1.2s err_at_flag=0 err=1 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=drop on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=drop on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=noise10 on=B err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=0 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=2 cal=11 caltime=55s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=1 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=3 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@812.4s err_at_flag=0 err=1 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=10 caltime=600s sign=+1 fault=weak on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=A flagA=diverged@1.0s err_at_flag=-8 err=-8 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=collapse on=B flagB=diverged@1.4s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=3 cal=11 caltime=56s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=4 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@597.4s err_at_flag=-1 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@441.2s err_at_flag=0 err=1 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-10 err=-9 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=collapse on=B flagB=diverged@0.8s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=noise10 on=A err_at_flag=0 err=1 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=stuck on=A flagA=no samples@31.0s err_at_flag=-1 err=0 active=1 status="A: no samples, B: ok" reboots=0 errors=60
+fault seed=5 orient=4 cal=11 caltime=49s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=5 cal=01 caltime=600s sign=+1 fault=weak on=A flagA=weak signal@543.3s err_at_flag=0 err=0 active=1 status="A: weak signal, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=10 caltime=600s sign=+1 fault=weak on=B flagB=weak signal@488.9s err_at_flag=0 err=0 active=0 status="A: ok, B: weak signal" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=collapse on=A flagA=diverged@1.1s err_at_flag=-10 err=-10 active=1 status="A: diverged, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=collapse on=B flagB=diverged@0.9s err_at_flag=0 err=0 active=0 status="A: ok, B: diverged" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=dead on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=dead on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=drop on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=drop on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=noise10 on=A err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=noise10 on=B err_at_flag=0 err=0 active=0 status="A: ok, B: ok" reboots=0 errors=0
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=stuck on=A flagA=no samples@30.0s err_at_flag=-1 err=-1 active=1 status="A: no samples, B: ok" reboots=0 errors=61
+fault seed=5 orient=5 cal=11 caltime=47s sign=+1 fault=stuck on=B flagB=no samples@30.0s err_at_flag=0 err=0 active=0 status="A: ok, B: no samples" reboots=0 errors=61
