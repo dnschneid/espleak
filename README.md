@@ -81,7 +81,8 @@ calibration, or stops producing new samples for 30 seconds (a sensor that only r
 stopped, and is restarted). A flagged sensor is ignored until the sensors are recalibrated or the ESP32 restarts (or,
 for one that stopped, until it produces samples again). The sensor failure indicator stays set until recalibration or a
 restart, and the sensor status shows each sensor's current state. The comparison assumes the field at
-both sensors cycles once per rotation of the magnet, as it does for the usual two-pole magnet.
+both sensors cycles once per rotation of the magnet, as it does for the usual two-pole magnet. To take a sensor out of use (e.g., while
+repairing it), set `sensor_a_enabled` or `sensor_b_enabled` to `'false'`; the other carries on alone.
 
 On the ESP32, the flows are also compared against a set of thresholds. Exceeding the thresholds will advance a counter,
 and once the allowed excursion time has elapsed, the ESP32 will assert a GPIO that signals an external water controller
