@@ -142,7 +142,11 @@ globals:
     type: long
     restore_value: no
     initial_value: '0'
-  - id: samples
+  - id: samples  # polls that returned data, per sensor
+    type: int[2]
+    restore_value: no
+    initial_value: '{0,0}'
+  - id: fresh  # of those, new samples (not a repeat of the last one)
     type: int[2]
     restore_value: no
     initial_value: '{0,0}'
@@ -472,11 +476,16 @@ sensor:
       float flow = (id(quarter_rotations_flow) + id(simulate_flow).state) * ${flow_epsilon};
       id(quarter_rotations_flow) = 0;
       // Update sample rates
+      // The sample rate counts polls, since the sensor's own clock only roughly matches the poll rate. A sensor is only
+      // alive if some of its samples are fresh, though.
       float rates[2];
+      int fresh_count[2];
       for (int i = 0; i < 2; i++) {
         rates[i] = id(samples)[i] / (${flow_interval_s});
-        id(samples)[i] = 0;
+        fresh_count[i] = id(fresh)[i];
+        id(samples)[i] = id(fresh)[i] = 0;
       }
+      ESP_LOGD("sensors", "fresh/polled: A %d/%g, B %d/%g", fresh_count[0], rates[0], fresh_count[1], rates[1]);
       float rate = id(active_sensor) >= 0 ? rates[id(active_sensor)] : max(rates[0], rates[1]);
       if (!started) {
         // Reset flowmon
@@ -488,10 +497,11 @@ sensor:
         started = true;
         return NAN;
       }
-      // Reinitialize a sensor that stops sampling. If it doesn't recover, flag it (until it does) and carry on with the
-      // other one. If the other one is flagged too, power-cycle them via a reboot (at most every 10 minutes).
+      // Reinitialize a sensor that stops sampling, and stop polling it in between so that it can't slow down the other
+      // one. If it doesn't recover, flag it (until it does) and carry on with the other one. If the other one is flagged
+      // too, power-cycle them via a reboot (at most every 10 minutes).
       for (int i = 0; i < 2; i++) {
-        if (rates[i]) {
+        if (fresh_count[i]) {
           if (dead[i] * (${flow_interval_s}) >= 30) {
             id(sensor_fault).execute(i, "ok");
           }
@@ -501,6 +511,8 @@ sensor:
         if (dead[i]++ % 5 == 0) {
           id(errors) += 1;
           id(restart_sensor).execute(i);
+        } else {
+          (i ? id(qmc_b) : id(qmc_a))->stop_poller();
         }
         if (dead[i] * (${flow_interval_s}) >= 30 && !id(faulted)[i]) {
           id(sensor_fault).execute(i, "no samples");
@@ -617,17 +629,18 @@ script:
           static const float sample_rate_thresh = 1000/(${sensor_update_interval_ms})*${sample_rate_safety_factor};
           auto &st = state[sensor];
           const float s[3] = {x, y, z};
+          id(samples)[sensor] += 1;
           // A repeated sample is stale (a sensor that resets to standby repeats its last one forever), so it's ignored,
           // and a sensor that only repeats itself is handled like one that has stopped responding
           if (!memcmp(s, st.prev, sizeof s)) {
             return;
           }
           memcpy(st.prev, s, sizeof s);
+          id(fresh)[sensor] += 1;
           int sample_time = millis(), gap = sample_time - st.last_seen;
           st.last_seen = sample_time;
           float *c = &id(qcal)[12*sensor], *u = c + 3, *v = c + 6, *amp = c + 9;
           float& hysteresis = c[11];
-          id(samples)[sensor] += 1;
 
           if (hysteresis <= 0) {
             // Calibration, step 1: with no water flowing, set the hysteresis from the sensor noise
