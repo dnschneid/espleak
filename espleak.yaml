@@ -165,6 +165,10 @@ globals:
     type: int
     restore_value: no
     initial_value: '-1'
+  - id: preferred_sensor  # the sensor whose reads succeed more reliably, used for the counts while it's healthy
+    type: int
+    restore_value: no
+    initial_value: '0'
   - id: led_level
     type: float
     restore_value: no
@@ -475,6 +479,17 @@ sensor:
         id(samples)[i] = id(fresh)[i] = 0;
       }
       ESP_LOGD("sensors", "fresh/polled: A %d/%g, B %d/%g", fresh_count[0], rates[0], fresh_count[1], rates[1]);
+      // Both sensors are polled equally often, so a sensor that returns fewer samples than the other is losing reads.
+      // Prefer the one losing fewer (over about a minute), with some hysteresis so it doesn't flip-flop.
+      static float lost[2] = {0,0};
+      for (int i = 0; i < 2; i++) {
+        lost[i] += (max(rates[0], rates[1]) - rates[i] - lost[i]) * (${flow_interval_s}) / 60;
+      }
+      int other = !id(preferred_sensor);
+      if (lost[id(preferred_sensor)] > lost[other] + 4) {
+        id(preferred_sensor) = other;
+        ESP_LOGI("sensors", "%c is losing reads; preferring %c", 'B' - other, 'A' + other);
+      }
       float rate = id(active_sensor) >= 0 ? rates[id(active_sensor)] : max(rates[0], rates[1]);
       if (!started) {
         // Reset flowmon
@@ -498,7 +513,9 @@ sensor:
           dead[i] = 0;
           continue;
         }
-        if (dead[i]++ % 5 == 0) {
+        // Retry every 5 flow intervals at first, then once a minute
+        int n = dead[i]++;
+        if (n % (n * (${flow_interval_s}) < 30 ? 5 : max(1, (int) (60/(${flow_interval_s})))) == 0) {
           id(errors) += 1;
           cycle = true;
         } else {
@@ -783,14 +800,15 @@ script:
           // Running mean of how far the samples stray from the calibrated ellipse, to tell which sensor is worse
           st.err += (fabs(iq[0]*iq[0]/(amp[0]*amp[0]) + iq[1]*iq[1]/(amp[1]*amp[1]) - 1) - st.err) / 256;
 
-          // Sensor A drives the counts while it's healthy, otherwise sensor B. A sensor that has gone quiet is passed
-          // over right away, before it gets flagged.
+          // The preferred sensor drives the counts while it's healthy, otherwise the other one. A sensor that has gone
+          // quiet is passed over right away, before it gets flagged.
           bool ok[2];
           for (int i = 0; i < 2; i++) {
             ok[i] = id(cal)[12*i+11] > 0 && !id(faulted)[i]
                     && sample_time - state[i].last_seen < 20*${sensor_update_interval_ms};
           }
-          id(active_sensor) = ok[0] ? 0 : ok[1] ? 1 : -1;
+          int first = id(preferred_sensor);
+          id(active_sensor) = ok[first] ? first : ok[!first] ? !first : -1;
           bool active = sensor == id(active_sensor);
           // burstmon watches for inversions on consecutive samples, while sampling at full rate
           bool watch = gap < 2*${sensor_update_interval_ms}
