@@ -38,7 +38,7 @@ In addition, there are several diagnostic entities:
  * A running count of sensor errors detected and mitigated
  * The current sample rate of the sensor in use
  * A status indicator for sensor failure, which may require recalibration or physical attention to resolve
- * The status of each sensor, including calibration progress (e.g. `A: calibrating: 40%, B: no samples`)
+ * The status of each sensor (e.g. `A: calibrating, B: ok`)
  * A button to trigger recalibration
 
 There are some useful services too:

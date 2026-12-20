@@ -680,7 +680,7 @@ script:
               hysteresis = 0;
               st.hyst_sampling = 2000;
               st.cal_points = 0;
-              id(sensor_fault).execute(sensor, "calibrating: measuring noise");
+              id(sensor_fault).execute(sensor, "calibrating");
             }
             if (st.hyst_sampling) {
               st.hyst_sampling--;
@@ -698,7 +698,6 @@ script:
                 id(sensor_fault).execute(sensor, "noisy");
               } else if (!st.hyst_sampling) {
                 ESP_LOGD("sensors", "%c: hysteresis set to %g", 'A' + sensor, st.hyst);
-                id(sensor_fault).execute(sensor, "calibrating: waiting for flow");
               }
               return;
             }
@@ -727,9 +726,6 @@ script:
               }
             }
             if (++st.cal_points < 1000) {
-              if (st.cal_points % 100 == 0 && !id(faulted)[sensor]) {
-                id(sensor_fault).execute(sensor, str_sprintf("calibrating: %d%%", st.cal_points / 10));
-              }
               return;
             }
             // Step 3: the center is the mean, and the ellipse axes are the top two eigenvectors of the covariance
@@ -782,7 +778,6 @@ script:
             // Without a net sweep of at least a full turn, the direction is unclear: sample the flow again
             if (fabs(sweep) < 2*M_PI*amp[0]*amp[1]) {
               ESP_LOGW("sensors", "%c: no net flow while calibrating; sampling again", 'A' + sensor);
-              id(sensor_fault).execute(sensor, "calibrating: waiting for flow");
               for (int i = 0; i < 3; i++) {
                 st.start[i] = st.last[i] = s[i];
                 st.sum[i] = st.sweep[i] = st.sum2[i][0] = st.sum2[i][1] = st.sum2[i][2] = 0;
@@ -894,11 +889,11 @@ script:
       reason: string
     then:
       - lambda: |-
-          // Flag a sensor ("ok" clears it); a flagged sensor isn't used until it recalibrates. Calibration progress
-          // ("calibrating: ...") is shown in the status without flagging the sensor.
+          // Flag a sensor ("ok" clears it); a flagged sensor isn't used until it recalibrates. "calibrating" is shown
+          // without flagging the sensor.
           static std::string why[2] = {"ok", "ok"};
           why[sensor] = reason;
-          id(faulted)[sensor] = reason != "ok" && reason.rfind("calibrating", 0) != 0;
+          id(faulted)[sensor] = reason != "ok" && reason != "calibrating";
           id(sensor_status).publish_state("A: " + why[0] + ", B: " + why[1]);
           if (id(faulted)[sensor] && reason != "disabled") {
             // sensor_failure stays set until recalibration, like the other failures that set it
