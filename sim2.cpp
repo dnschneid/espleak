@@ -12,6 +12,9 @@ using std::min; using std::max;
 
 static bool verbose = false;
 static uint32_t now_ms;
+// Poll interval (POLL_MS, default 5) and how long a read holds the sensor's data registers (LOCK_MS, default 0)
+static const double poll_s = (getenv("POLL_MS") ? atof(getenv("POLL_MS")) : 5) / 1000;
+static const double lock_s = (getenv("LOCK_MS") ? atof(getenv("LOCK_MS")) : 0) / 1000;
 #define ESP_LOGW(tag, ...) do { if (verbose) { printf("%.1f W %s: ", now_ms / 1000.0, tag); printf(__VA_ARGS__); printf("\n"); } } while (0)
 #define ESP_LOGI ESP_LOGW
 #define ESP_LOGD(tag, ...) do { if (getenv("T")) { printf("%.1f D %s: ", now_ms / 1000.0, tag); printf(__VA_ARGS__); printf("\n"); } } while (0)
@@ -61,7 +64,7 @@ float sensor_flow() {
 
 // ---- model ----
 struct Mag {
-  double R[3][3], pos[3], off[3], scale, sigma = 0.5, clock = 1, next_conv = 0, next_poll = 0;
+  double R[3][3], pos[3], off[3], scale, sigma = 0.5, clock = 1, next_conv = 0, next_poll = 0, last_poll = -1;
   float held[3] = {0, 0, 0};
   // faults
   bool stuck = false, dead = false;
@@ -119,7 +122,8 @@ struct World {
       for (int s = 0; s < 2; s++) {
         Mag &m = mag[s];
         if (t >= m.next_conv) {
-          if (!m.stuck) {
+          // A conversion finishing while a read holds the data registers is lost (LOCK_MS, default off)
+          if (!m.stuck && t - m.last_poll >= lock_s) {
             double f[3];
             m.field(theta, f);
             for (int k = 0; k < 3; k++) {
@@ -131,9 +135,12 @@ struct World {
           m.next_conv += 0.005 * m.clock;
         }
         if (t >= m.next_poll) {
-          if (qmc[s].polling && !m.dead && U(rng) >= m.drop) sensor_update(s, m.held[0], m.held[1], m.held[2]);
+          if (qmc[s].polling && !m.dead && U(rng) >= m.drop) {
+            sensor_update(s, m.held[0], m.held[1], m.held[2]);
+            m.last_poll = t;
+          }
           std::normal_distribution<double> J(0, 0.0003);
-          m.next_poll += 0.005 + J(rng);
+          m.next_poll += poll_s + J(rng);
         }
       }
       if (t >= next_flow) { sensor_flow(); next_flow += 1; }

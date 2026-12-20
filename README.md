@@ -43,7 +43,12 @@ after calibration, with 300 s of flow at 2 cycles/s: `stuck` (frozen readings), 
 (15% amplitude from the start). Finally, `deadrec` silences A, B or both (`which` 0, 1 or 2) for 60 s of flow, then
 checks counting and status over 120 s after they recover. Single runs: `./sim2 <test> <seed> <orientation> [fault]
 [0|1|2]`, with `V=1` for warnings. `results/dual-sensor/` holds the output for the `dual-sensor` branch at
-4d08a2b.
+88e5920.
 
 The model is idealised: no iron distortion, rotor wobble or true multipole geometry, no I2C faults, and the noise and
 amplitude figures are assumptions rather than measurements of a real meter.
+
+Two environment variables change the dual-sensor model (both default to the reference settings): `POLL_MS` sets the
+poll interval (default 5), and `LOCK_MS` makes a conversion that finishes during a read get lost, as the QMC5883L's
+data register lock does (default 0, off). `POLL_MS=4 LOCK_MS=0.55` reproduces a real device's ~180 new samples per
+250 polls; set the same `sensor_update_interval_ms` in the yaml you pass in.
