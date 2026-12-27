@@ -21,7 +21,7 @@ substitutions:
   qmc_off:   GPIO4
   led:       GPIO2
   button:    GPIO34
-  volume_per_quarter_rotation: '0.25/198.334'
+  volume_per_quarter_rotation: '0.5/198.34'
   sensor_update_interval_ms: '5'
   i2c_bus_frequency: '150khz'
   reverse_flow: 'false'
@@ -37,9 +37,9 @@ substitutions:
 
   # Leak detection configuration
   flowmon_config: '
-    7.5, 5,   /* 1.5x all showers */
-    5, 180,   /* beyond all showers for more than a toilet refill period */
-    2, 3600,  /* one shower for more than an hour */
+    15, 5,    /* 1.5x all showers */
+    10, 180,  /* beyond all showers for more than a toilet refill period */
+    4, 3600,  /* one shower for more than an hour */
     0, 10800, /* any flow for more than 3 hours */
     -4*${flow_epsilon}, 0,  /* a significant negative water flow */
     '

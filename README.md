@@ -91,6 +91,9 @@ the meter moves at least every `flowmon_gap_s`.
 * ESPHome 2026.1.0 removed API passwords. The example now uses API encryption with an `api_key` secret: generate one
   with `openssl rand -base64 32`, and re-add the device in Home Assistant with that key.
 * If your config has its own `on_boot`, it must be in list form, or it will replace espleak's.
+* `volume_per_quarter_rotation` for the Badger 25 used to be half of what it should be. If your config sets it to
+  `0.25/198.334`, change it to `0.5/198.34`. The reported flow and total double, so also double any `flowmon_config`
+  thresholds you chose from the old readings, and call `set_total` with your meter's reading.
 
 
 ## How do I test it?
@@ -115,9 +118,9 @@ be extremely short.
 ## Caveats?
 
 Due to the 200Hz maximum sample rate, espleak may not suffice for larger homes. The exact thresholds are dependent on
-what meter you have. For the Badger 25, for example, if you anticipate having >7.5 gallons/minute of normal water usage,
-some of the detection features are diminished. Extreme flow mitigation won't be nearly as reliable if you expect >15
-gallons/minute, and the system can't even correctly report flows above 30 gallons/minute, although it can still react to
+what meter you have. For the Badger 25, for example, if you anticipate having >15 gallons/minute of normal water usage,
+some of the detection features are diminished. Extreme flow mitigation won't be nearly as reliable if you expect >30
+gallons/minute, and the system can't even correctly report flows above 60 gallons/minute, although it can still react to
 abnormal flows beyond that. For a Badger 25, 2~3 baths is a reasonable limit. Larger homes may have larger meters,
 though, so you should do the math.
 

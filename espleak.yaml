@@ -22,7 +22,9 @@ substitutions:
   qmc_off:   GPIO4   # sensor power-down signal, active-high output
   led:       GPIO2   # status LED, active-high output
   button:    GPIO34  # on-device clear/reset button, active-low input
-  volume_per_quarter_rotation: '0.25/198.334'  # From https://www.instrumart.com/assets/badger-er10_manual.pdf
+  # Badger 25: the magnet turns once for every two of the 198.34 transmitter pulses per gallon listed in
+  # https://www.instrumart.com/assets/badger-er10_manual.pdf
+  volume_per_quarter_rotation: '0.5/198.34'
   sensor_update_interval_ms: '5'  # 5 (200Hz), unless I2C can't keep up. Increasing reduces maximum flow rate
   i2c_bus_frequency: '150khz'  # Recommended at least 100khz to maintain 200Hz sampling consistently
   reverse_flow: 'false'  # Flip this if your sensor order results in negative flow in normal conditions
@@ -64,9 +66,9 @@ substitutions:
   # As a safety check, if there are an odd number of values in the config,
   #   you will get a compile-time error: "size of array 't' is negative"
   flowmon_config: '
-    7.5, 5,   /* 1.5x all showers */
-    5, 180,   /* beyond all showers for more than a toilet refill period */
-    2, 3600,  /* one shower for more than an hour */
+    15, 5,    /* 1.5x all showers */
+    10, 180,  /* beyond all showers for more than a toilet refill period */
+    4, 3600,  /* one shower for more than an hour */
     0, 10800, /* any flow for more than 3 hours */
     -4*${flow_epsilon}, 0,  /* a significant negative water flow */
     '
